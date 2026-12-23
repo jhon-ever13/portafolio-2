@@ -435,26 +435,67 @@
 	}
 
 	/* ----------------------------------------------------------------------
-	   7. Project Category Filtering + Dynamic Counter
+	   7. Project Category Filtering + Top-3 Preview Toggle & Dynamic Counter
 	   ---------------------------------------------------------------------- */
 	function initProjectFilters() {
 		const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
 		const cards = Array.from(document.querySelectorAll('.project-card'));
 		const projectsCount = document.getElementById('projectsCount');
+		const moreWrap = document.getElementById('projectsMoreWrap');
+		const moreBtn = document.getElementById('toggleMoreProjects');
+		const moreBtnText = document.getElementById('toggleMoreProjectsText');
 
 		if (!filterBtns.length || !cards.length) return;
 
+		const INITIAL_LIMIT = 3;
 		const totalCount = cards.length;
+		let currentFilter = 'all';
+		let isExpanded = false;
 
-		function updateCountText(visibleCount) {
+		function renderProjects(revealVisible) {
+			const matchingCards = cards.filter((card) => {
+				const category = card.dataset.category || '';
+				return currentFilter === 'all' || category === currentFilter;
+			});
+
+			const shouldClamp = currentFilter === 'all' && !isExpanded && matchingCards.length > INITIAL_LIMIT;
+			const visibleLimit = shouldClamp ? INITIAL_LIMIT : matchingCards.length;
+			const visibleSet = new Set(matchingCards.slice(0, visibleLimit));
+
+			cards.forEach((card) => {
+				const isVisible = visibleSet.has(card);
+				card.classList.toggle('is-hidden', !isVisible);
+				card.setAttribute('aria-hidden', String(!isVisible));
+				if (isVisible && revealVisible) {
+					card.classList.add('is-visible');
+				}
+			});
+
 			if (projectsCount) {
-				projectsCount.textContent = `Mostrando ${visibleCount} de ${totalCount} proyectos`;
+				if (currentFilter === 'all') {
+					projectsCount.textContent = `Mostrando ${visibleSet.size} de ${totalCount} proyectos`;
+				} else {
+					projectsCount.textContent = `Mostrando ${visibleSet.size} de ${matchingCards.length} en esta categoría`;
+				}
+			}
+
+			if (moreWrap && moreBtn && moreBtnText) {
+				const showToggle = currentFilter === 'all' && matchingCards.length > INITIAL_LIMIT;
+				moreWrap.classList.toggle('is-hidden', !showToggle);
+				moreBtn.setAttribute('aria-expanded', String(isExpanded));
+
+				const remaining = matchingCards.length - INITIAL_LIMIT;
+				moreBtnText.textContent = isExpanded
+					? 'Mostrar solo los 3 destacados'
+					: `Ver más proyectos (+${remaining})`;
 			}
 		}
 
 		function selectFilter(activeBtn, revealVisible) {
-			const filter = activeBtn.dataset.filter || 'all';
-			let visibleCount = 0;
+			currentFilter = activeBtn.dataset.filter || 'all';
+			if (currentFilter === 'all') {
+				isExpanded = false;
+			}
 
 			filterBtns.forEach((b) => {
 				const isActive = b === activeBtn;
@@ -462,24 +503,26 @@
 				b.setAttribute('aria-selected', String(isActive));
 			});
 
-			cards.forEach((card) => {
-				const category = card.dataset.category || '';
-				const matches = filter === 'all' || category === filter;
-				card.classList.toggle('is-hidden', !matches);
-				card.setAttribute('aria-hidden', String(!matches));
+			renderProjects(revealVisible);
+		}
 
-				if (matches) {
-					visibleCount++;
-					if (revealVisible) {
-						card.classList.add('is-visible');
+		if (moreBtn) {
+			moreBtn.addEventListener('click', () => {
+				const wasExpanded = isExpanded;
+				isExpanded = !isExpanded;
+				renderProjects(true);
+
+				if (wasExpanded) {
+					const section = document.getElementById('proyectos');
+					if (section) {
+						section.scrollIntoView({ behavior: 'smooth', block: 'start' });
 					}
 				}
 			});
-
-			updateCountText(visibleCount);
 		}
 
-		updateCountText(totalCount);
+		// Initial collapsed render (top 3 featured projects)
+		renderProjects(false);
 
 		filterBtns.forEach((btn, index) => {
 			btn.addEventListener('click', () => {

@@ -342,7 +342,7 @@
 							<button class="filter-btn" type="button" data-filter="web" role="tab"
 								aria-selected="false">Web &amp; Herramientas</button>
 						</div>
-						<p id="projectsCount" class="projects-count" aria-live="polite">Mostrando 9 de 9 proyectos</p>
+						<p id="projectsCount" class="projects-count" aria-live="polite">Mostrando 3 de 9 proyectos</p>
 					</div>
 				</div>
 
@@ -683,6 +683,18 @@
 						</div>
 					</article>
 				</div>
+
+				<div class="projects-more-wrap" id="projectsMoreWrap">
+					<button id="toggleMoreProjects" class="btn btn-secondary projects-more-btn" type="button"
+						aria-expanded="false">
+						<span id="toggleMoreProjectsText">Ver más proyectos (+6)</span>
+						<svg class="projects-more-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none"
+							stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+							aria-hidden="true">
+							<polyline points="6 9 12 15 18 9"></polyline>
+						</svg>
+					</button>
+				</div>
 			</div>
 		</section>
 
@@ -695,81 +707,117 @@
 					<span class="section-eyebrow">03 // Capacidades Técnicas</span>
 					<h2 class="section-title">Stack Tecnológico</h2>
 					<p class="section-subtitle">
-						Herramientas, lenguajes y tecnologías que aplico en el desarrollo de interfaces, sistemas de
-						gestión y soluciones basadas en datos.
+						Ecosistema de lenguajes, frameworks y herramientas que integro en interfaces, sistemas de
+						gestión, arquitectura y ciencia de datos.
 					</p>
 				</div>
 
 				<div class="stack-grid">
-					<div class="stack-card reveal">
+					<article class="stack-card stack-card--frontend reveal">
 						<div class="stack-card-head">
-							<div class="stack-icon"><i class="fas fa-layer-group" aria-hidden="true"></i></div>
-							<div>
-								<h3>Frontend &amp; Interfaces</h3>
+							<div class="stack-icon" aria-hidden="true">
+								<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+							</div>
+							<div class="stack-card-meta">
+								<div class="stack-card-title-row">
+									<h3>Frontend &amp; Interfaces</h3>
+									<span class="stack-count">5 techs</span>
+								</div>
 								<p>Diseño limpio, accesible y orientado a la experiencia de usuario</p>
 							</div>
 						</div>
 						<div class="stack-pills">
-							<span class="stack-pill"><i class="fab fa-html5" aria-hidden="true"></i> HTML5</span>
-							<span class="stack-pill"><i class="fab fa-css3-alt" aria-hidden="true"></i> CSS3</span>
-							<span class="stack-pill"><i class="fab fa-js-square" aria-hidden="true"></i> JavaScript</span>
-							<span class="stack-pill"><i class="fab fa-react" aria-hidden="true"></i> React</span>
-							<span class="stack-pill"><i class="fas fa-mobile-screen" aria-hidden="true"></i> Responsive UI</span>
+							<span class="stack-pill"><span class="stack-pill-badge" aria-hidden="true">H5</span><span>HTML5</span></span>
+							<span class="stack-pill"><span class="stack-pill-badge" aria-hidden="true">C3</span><span>CSS3</span></span>
+							<span class="stack-pill"><span class="stack-pill-badge" aria-hidden="true">JS</span><span>JavaScript</span></span>
+							<span class="stack-pill"><span class="stack-pill-badge" aria-hidden="true">Rx</span><span>React</span></span>
+							<span class="stack-pill"><span class="stack-pill-badge" aria-hidden="true">UI</span><span>Responsive UI</span></span>
 						</div>
-					</div>
+						<div class="stack-card-foot">
+							<span class="stack-level"><span class="stack-dot" aria-hidden="true"></span>Producción</span>
+							<span class="stack-focus">UI Systems · Accesibilidad</span>
+						</div>
+					</article>
 
-					<div class="stack-card reveal">
+					<article class="stack-card stack-card--backend reveal">
 						<div class="stack-card-head">
-							<div class="stack-icon"><i class="fas fa-server" aria-hidden="true"></i></div>
-							<div>
-								<h3>Backend &amp; Aplicaciones</h3>
+							<div class="stack-icon" aria-hidden="true">
+								<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+							</div>
+							<div class="stack-card-meta">
+								<div class="stack-card-title-row">
+									<h3>Backend &amp; Aplicaciones</h3>
+									<span class="stack-count">7 techs</span>
+								</div>
 								<p>Arquitectura de software, sistemas de escritorio y servicios web</p>
 							</div>
 						</div>
 						<div class="stack-pills">
-							<span class="stack-pill"><i class="fab fa-microsoft" aria-hidden="true"></i> .NET / C#</span>
-							<span class="stack-pill"><i class="fas fa-sitemap" aria-hidden="true"></i> Arquitectura de Software</span>
-							<span class="stack-pill"><i class="fab fa-windows" aria-hidden="true"></i> Windows / WPF</span>
-							<span class="stack-pill"><i class="fab fa-node-js" aria-hidden="true"></i> Node.js</span>
-							<span class="stack-pill"><i class="fab fa-python" aria-hidden="true"></i> Python</span>
-							<span class="stack-pill"><i class="fab fa-chrome" aria-hidden="true"></i> Chrome APIs</span>
-							<span class="stack-pill"><i class="fas fa-plug" aria-hidden="true"></i> APIs REST</span>
+							<span class="stack-pill"><span class="stack-pill-badge" aria-hidden="true">C#</span><span>.NET / C#</span></span>
+							<span class="stack-pill"><span class="stack-pill-badge" aria-hidden="true">AR</span><span>Arquitectura de Software</span></span>
+							<span class="stack-pill"><span class="stack-pill-badge" aria-hidden="true">W</span><span>Windows / WPF</span></span>
+							<span class="stack-pill"><span class="stack-pill-badge" aria-hidden="true">Nd</span><span>Node.js</span></span>
+							<span class="stack-pill"><span class="stack-pill-badge" aria-hidden="true">Py</span><span>Python</span></span>
+							<span class="stack-pill"><span class="stack-pill-badge" aria-hidden="true">Cr</span><span>Chrome APIs</span></span>
+							<span class="stack-pill"><span class="stack-pill-badge" aria-hidden="true">AP</span><span>APIs REST</span></span>
 						</div>
-					</div>
+						<div class="stack-card-foot">
+							<span class="stack-level"><span class="stack-dot" aria-hidden="true"></span>Core Stack</span>
+							<span class="stack-focus">POS · Desktop · Microservicios</span>
+						</div>
+					</article>
 
-					<div class="stack-card reveal">
+					<article class="stack-card stack-card--data reveal">
 						<div class="stack-card-head">
-							<div class="stack-icon"><i class="fas fa-database" aria-hidden="true"></i></div>
-							<div>
-								<h3>Bases de Datos &amp; Cloud</h3>
+							<div class="stack-icon" aria-hidden="true">
+								<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+							</div>
+							<div class="stack-card-meta">
+								<div class="stack-card-title-row">
+									<h3>Bases de Datos &amp; Cloud</h3>
+									<span class="stack-count">4 techs</span>
+								</div>
 								<p>Persistencia estructurada, tiempo real y control de versiones</p>
 							</div>
 						</div>
 						<div class="stack-pills">
-							<span class="stack-pill"><i class="fas fa-database" aria-hidden="true"></i> MySQL</span>
-							<span class="stack-pill"><i class="fas fa-table-columns" aria-hidden="true"></i> Modelado SQL</span>
-							<span class="stack-pill"><i class="fas fa-fire" aria-hidden="true"></i> Firebase Firestore</span>
-							<span class="stack-pill"><i class="fab fa-git-alt" aria-hidden="true"></i> Git &amp; GitHub</span>
+							<span class="stack-pill"><span class="stack-pill-badge" aria-hidden="true">SQ</span><span>MySQL</span></span>
+							<span class="stack-pill"><span class="stack-pill-badge" aria-hidden="true">DB</span><span>Modelado SQL</span></span>
+							<span class="stack-pill"><span class="stack-pill-badge" aria-hidden="true">FB</span><span>Firebase Firestore</span></span>
+							<span class="stack-pill"><span class="stack-pill-badge" aria-hidden="true">Gt</span><span>Git &amp; GitHub</span></span>
 						</div>
-					</div>
+						<div class="stack-card-foot">
+							<span class="stack-level"><span class="stack-dot" aria-hidden="true"></span>Infraestructura</span>
+							<span class="stack-focus">SQL · Realtime · CI/CD</span>
+						</div>
+					</article>
 
-					<div class="stack-card reveal">
+					<article class="stack-card stack-card--ai reveal">
 						<div class="stack-card-head">
-							<div class="stack-icon"><i class="fas fa-brain" aria-hidden="true"></i></div>
-							<div>
-								<h3>IA &amp; Ciencia de Datos</h3>
+							<div class="stack-icon" aria-hidden="true">
+								<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></svg>
+							</div>
+							<div class="stack-card-meta">
+								<div class="stack-card-title-row">
+									<h3>IA &amp; Ciencia de Datos</h3>
+									<span class="stack-count">6 techs</span>
+								</div>
 								<p>Modelado predictivo, NLP multilingüe e investigación basada en datos</p>
 							</div>
 						</div>
 						<div class="stack-pills">
-							<span class="stack-pill"><i class="fas fa-language" aria-hidden="true"></i> BERT / NLP Multilingüe</span>
-							<span class="stack-pill"><i class="fas fa-microchip" aria-hidden="true"></i> Deep Learning</span>
-							<span class="stack-pill"><i class="fas fa-chart-line" aria-hidden="true"></i> Machine Learning</span>
-							<span class="stack-pill"><i class="fas fa-network-wired" aria-hidden="true"></i> Predicción Temporal</span>
-							<span class="stack-pill"><i class="fas fa-map-location-dot" aria-hidden="true"></i> Análisis Espacial</span>
-							<span class="stack-pill"><i class="fab fa-python" aria-hidden="true"></i> Python Data Stack</span>
+							<span class="stack-pill"><span class="stack-pill-badge" aria-hidden="true">NL</span><span>BERT / NLP Multilingüe</span></span>
+							<span class="stack-pill"><span class="stack-pill-badge" aria-hidden="true">DL</span><span>Deep Learning</span></span>
+							<span class="stack-pill"><span class="stack-pill-badge" aria-hidden="true">ML</span><span>Machine Learning</span></span>
+							<span class="stack-pill"><span class="stack-pill-badge" aria-hidden="true">TS</span><span>Predicción Temporal</span></span>
+							<span class="stack-pill"><span class="stack-pill-badge" aria-hidden="true">GI</span><span>Análisis Espacial</span></span>
+							<span class="stack-pill"><span class="stack-pill-badge" aria-hidden="true">Py</span><span>Python Data Stack</span></span>
 						</div>
-					</div>
+						<div class="stack-card-foot">
+							<span class="stack-level"><span class="stack-dot" aria-hidden="true"></span>Investigación</span>
+							<span class="stack-focus">Transformers · Analítica</span>
+						</div>
+					</article>
 				</div>
 			</div>
 		</section>
