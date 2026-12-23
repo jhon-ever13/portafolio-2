@@ -6,16 +6,17 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 	<meta id="themeColorMeta" name="theme-color" content="#09090b">
 	<meta name="description"
-		content="Portafolio profesional de Jhon Ever Espinoza Nuñez — Desarrollador de Software y estudiante de Ingeniería de Sistemas en la UNSCH. Especializado en sistemas empresariales .NET/MySQL, desarrollo web Full Stack e Inteligencia Artificial.">
+		content="Portafolio profesional de Jhon Espinoza — Desarrollador Full Stack & .NET y estudiante de Ingeniería de Sistemas en la UNSCH. Aplicaciones web con React, Hono y Cloudflare, sistemas .NET/MySQL e investigación en IA/NLP.">
 	<meta name="keywords"
-		content="Jhon Ever Espinoza Nuñez, SoyJhon, desarrollador de software, full stack, .NET, MySQL, React, Python, IA, Ingeniería de Sistemas, Ayacucho, Perú">
+		content="Jhon Espinoza, Jhon Ever Espinoza Nuñez, SoyJhon, Desarrollador Full Stack, .NET, React, Hono, Cloudflare Workers, D1, Python, Transformers, NLP, UNSCH, Ayacucho, Perú">
 	<meta name="author" content="Jhon Ever Espinoza Nuñez">
 
 	<!-- Open Graph -->
-	<meta property="og:title" content="Jhon Ever Espinoza Nuñez | Desarrollador de Software">
+	<meta property="og:title" content="Jhon Espinoza | Desarrollador Full Stack & .NET">
 	<meta property="og:description"
-		content="Desarrollador de software y estudiante de Ingeniería de Sistemas. Sistemas empresariales en .NET/MySQL, aplicaciones web modernas e IA aplicada.">
+		content="Estudiante de Ingeniería de Sistemas en la UNSCH. Desarrollo aplicaciones web en Cloudflare, sistemas .NET y soluciones de IA/NLP.">
 	<meta property="og:type" content="website">
+	<meta property="og:url" content="https://jhoncode.online/">
 
 	<link rel="icon" type="image/png" href="img/logo2.png">
 
@@ -26,10 +27,11 @@
 		href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
 		rel="stylesheet">
 
-	<!-- FontAwesome -->
+	<!-- FontAwesome & Devicon Official Tech Logos -->
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
 
-	<title>Jhon Ever Espinoza Nuñez | Desarrollador de Software</title>
+	<title>Jhon Espinoza | Desarrollador Full Stack &amp; .NET</title>
 	<link rel="stylesheet" href="styles.css">
 </head>
 
@@ -39,28 +41,30 @@
 	<!-- Top Scroll Progress Bar -->
 	<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-	<!-- Architectural Subtle Background -->
+	<!-- Architectural Subtle Background + Minimal Particles -->
 	<div class="bg-architecture" aria-hidden="true">
 		<div class="bg-grid"></div>
 		<div class="bg-glow bg-glow-1"></div>
 		<div class="bg-glow bg-glow-2"></div>
+		<canvas id="bgParticles" class="bg-particles"></canvas>
 	</div>
 	<div class="cursor-spotlight" id="cursorSpotlight" aria-hidden="true"></div>
 
 	<!-- Sticky Header -->
 	<header class="site-header">
 		<div class="container header-inner">
-			<a href="#inicio" class="brand" aria-label="SoyJhon - Ir al inicio">
+			<a href="#inicio" class="brand" aria-label="Jhon Espinoza - Ir al inicio">
 				<img src="img/logo2.png" alt="Logo SoyJhon" class="brand-logo" width="34" height="34" decoding="async">
-				<span>SoyJhon<span class="brand-dot">.</span></span>
+				<span>Jhon<span class="brand-dot">.dev</span></span>
 			</a>
 
 			<nav class="nav-desktop" aria-label="Navegación principal">
 				<a href="#inicio" class="nav-link active">Inicio</a>
-				<a href="#servicios" class="nav-link">Servicios</a>
 				<a href="#proyectos" class="nav-link">Proyectos</a>
-				<a href="#stack" class="nav-link">Stack</a>
 				<a href="#sobre-mi" class="nav-link">Sobre mí</a>
+				<a href="#stack" class="nav-link">Stack</a>
+				<a href="#trayectoria" class="nav-link">Trayectoria</a>
+				<a href="#servicios" class="nav-link">Servicios</a>
 				<a href="#contacto" class="nav-link">Contacto</a>
 			</nav>
 
@@ -87,7 +91,7 @@
 					</svg>
 				</button>
 
-				<button id="openCvBtn" class="btn btn-secondary btn-sm header-cv-btn" type="button">CV / PDF</button>
+				<button id="openCvBtn" class="btn btn-secondary btn-sm header-cv-btn" type="button">Descargar CV</button>
 
 				<a href="#contacto" class="btn btn-primary btn-sm header-cta">Contactar</a>
 
@@ -115,18 +119,19 @@
 	<div id="mobileNavBackdrop" class="mobile-nav-backdrop" aria-hidden="true"></div>
 	<nav id="mobileNav" class="mobile-nav" aria-label="Navegación móvil">
 		<a href="#inicio" class="nav-link active">Inicio</a>
-		<a href="#servicios" class="nav-link">Especialidades</a>
 		<a href="#proyectos" class="nav-link">Proyectos</a>
+		<a href="#sobre-mi" class="nav-link">Sobre mí</a>
 		<a href="#stack" class="nav-link">Stack Tecnológico</a>
-		<a href="#sobre-mi" class="nav-link">Sobre mí y Trayectoria</a>
-		<a href="#contacto" class="nav-link">Contacto y Libro de Visitas</a>
+		<a href="#trayectoria" class="nav-link">Experiencia y Trayectoria</a>
+		<a href="#servicios" class="nav-link">Servicios</a>
+		<a href="#contacto" class="nav-link">Contacto</a>
 		<div class="mobile-nav-actions">
 			<button id="openCvBtnMobile" class="btn btn-secondary" type="button">
-				<i class="fas fa-file-lines" aria-hidden="true"></i>
-				<span>Ver CV / PDF</span>
+				<i class="fas fa-download" aria-hidden="true"></i>
+				<span>Descargar CV</span>
 			</button>
 			<a href="#contacto" class="btn btn-primary">
-				<i class="fas fa-paper-plane" aria-hidden="true"></i>
+				<i class="fas fa-envelope" aria-hidden="true"></i>
 				<span>Contactar</span>
 			</a>
 		</div>
@@ -134,7 +139,7 @@
 
 	<main id="contenido-principal">
 		<!-- ================================================================
-		     HERO SECTION
+		     01. HERO SECTION — PRESENTACIÓN Y DISPONIBILIDAD
 		     ================================================================ -->
 		<section id="inicio" class="hero">
 			<div class="container hero-grid">
@@ -144,40 +149,51 @@
 						<span>Disponible para prácticas y proyectos</span>
 					</div>
 
-					<h1 class="hero-title">Jhon Ever Espinoza Nuñez</h1>
+					<h1 class="hero-title">
+						<span class="hero-greeting">Hola, soy</span>
+						<span class="hero-name-nowrap">Jhon Espinoza.</span>
+					</h1>
 
 					<p class="hero-role">
-						<span>Desarrollador de Software</span>
-						<span class="hero-role-highlight">· Ingeniería de Sistemas</span>
+						<span>Desarrollador Full Stack &amp; .NET</span>
+						<span class="hero-role-highlight">· Cloudflare · IA</span>
 					</p>
 
 					<p class="hero-description">
-						Diseño y construyo sistemas empresariales en <strong>.NET y MySQL</strong>, aplicaciones web
-						<strong>Full Stack</strong> y modelos de <strong>Inteligencia Artificial</strong> orientados a
-						resolver desafíos operativos reales con arquitectura limpia, rendimiento y escalabilidad.
+						Estudiante de Ingeniería de Sistemas en la <strong>UNSCH</strong>. Desarrollo aplicaciones web,
+						sistemas empresariales y soluciones de inteligencia artificial para resolver problemas reales.
 					</p>
 
 					<div class="hero-actions">
 						<a href="#proyectos" class="btn btn-primary">
-							<span>Explorar proyectos</span>
+							<span>Ver proyectos</span>
 							<i class="fas fa-arrow-down" aria-hidden="true"></i>
 						</a>
 						<button id="heroCvBtn" class="btn btn-secondary" type="button">
-							<i class="fas fa-file-lines" aria-hidden="true"></i>
-							<span>Ver CV</span>
+							<i class="fas fa-download" aria-hidden="true"></i>
+							<span>Descargar CV</span>
 						</button>
 
 						<div class="hero-socials">
 							<a href="https://github.com/jhon-ever13" target="_blank" rel="noopener noreferrer"
-								class="icon-btn" aria-label="GitHub de Jhon" title="GitHub">
+								class="icon-btn" aria-label="GitHub de Jhon Espinoza" title="GitHub">
 								<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
 									<path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path>
 								</svg>
 							</a>
-							<a href="https://web.facebook.com/yosoyjhon27" target="_blank" rel="noopener noreferrer"
-								class="icon-btn" aria-label="Facebook de Jhon" title="Facebook">
+							<a href="https://www.linkedin.com/in/jhon-espinoza-nunez/" target="_blank"
+								rel="noopener noreferrer" class="icon-btn" aria-label="LinkedIn de Jhon Espinoza"
+								title="LinkedIn">
 								<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-									<path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"></path>
+									<path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path>
+								</svg>
+							</a>
+							<a href="mailto:contacto@jhoncode.online" class="icon-btn"
+								aria-label="Enviar correo a contacto@jhoncode.online" title="contacto@jhoncode.online">
+								<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+									stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+									<rect x="2" y="4" width="20" height="16" rx="2"></rect>
+									<path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
 								</svg>
 							</a>
 						</div>
@@ -185,8 +201,8 @@
 
 					<div class="hero-metrics">
 						<div class="metric-item">
-							<span class="metric-value">9+</span>
-							<span class="metric-label">Proyectos e investigaciones</span>
+							<span class="metric-value">6+</span>
+							<span class="metric-label">Proyectos destacados</span>
 						</div>
 						<div class="metric-item">
 							<span class="metric-value">UNSCH</span>
@@ -194,59 +210,56 @@
 						</div>
 						<div class="metric-item">
 							<span class="metric-value">Full Stack</span>
-							<span class="metric-label">.NET · Web · IA</span>
+							<span class="metric-label">Cloudflare · .NET · IA</span>
 						</div>
 					</div>
 				</div>
 
-				<!-- Engineer Profile Card -->
-				<aside class="hero-card" aria-label="Resumen de perfil técnico">
+				<!-- Engineer Profile Card with Larger Portrait & Subtle Typing Code -->
+				<aside class="hero-card glow-card" aria-label="Resumen de perfil técnico">
 					<div class="hero-card-bar">
 						<div class="window-dots" aria-hidden="true">
 							<span class="window-dot dot-red"></span>
 							<span class="window-dot dot-yellow"></span>
 							<span class="window-dot dot-green"></span>
 						</div>
-						<span class="hero-card-filename">developer.profile.ts</span>
+						<span class="hero-card-filename">jhon.profile.ts</span>
 					</div>
 
 					<div class="hero-card-profile">
 						<div class="profile-avatar-wrap">
-							<img src="img/jhon.jpg" alt="Fotografía de Jhon Ever Espinoza Nuñez" class="profile-avatar"
-								width="64" height="64" decoding="async">
+							<img src="img/jhon.jpg" alt="Fotografía profesional de Jhon Ever Espinoza Nuñez"
+								class="profile-avatar" width="88" height="88" decoding="async">
 							<span class="profile-online" title="Disponible"></span>
 						</div>
 						<div class="profile-meta">
-							<h2>Jhon Ever Espinoza</h2>
-							<div class="profile-handle">@jhon-ever13</div>
+							<h2>Jhon Espinoza Nuñez</h2>
+							<div class="profile-handle">@jhon-ever13 · contacto@jhoncode.online</div>
 							<div class="profile-location">
 								<i class="fas fa-location-dot" aria-hidden="true"></i>
-								<span>Ayacucho, Perú · UTC-5</span>
+								<span>Ayacucho, Perú · Remoto / Presencial</span>
 							</div>
 						</div>
 					</div>
 
-					<div class="hero-code-block" role="region" aria-label="Configuración del desarrollador">
-						<div class="code-line"><span class="code-num">1</span><span><span class="tok-kw">const</span> <span class="tok-var">engineer</span> <span class="tok-pun">=</span> <span class="tok-pun">{</span></span></div>
-						<div class="code-line"><span class="code-num">2</span><span>&nbsp;&nbsp;<span class="tok-key">carrera</span><span class="tok-pun">:</span> <span class="tok-str">'Ingeniería de Sistemas'</span><span class="tok-pun">,</span></span></div>
-						<div class="code-line"><span class="code-num">3</span><span>&nbsp;&nbsp;<span class="tok-key">enfoque</span><span class="tok-pun">:</span> <span class="tok-pun">[</span><span class="tok-str">'Full Stack'</span><span class="tok-pun">,</span> <span class="tok-str">'.NET'</span><span class="tok-pun">,</span> <span class="tok-str">'IA / ML'</span><span class="tok-pun">],</span></span></div>
-						<div class="code-line"><span class="code-num">4</span><span>&nbsp;&nbsp;<span class="tok-key">destacados</span><span class="tok-pun">:</span> <span class="tok-pun">[</span></span></div>
-						<div class="code-line"><span class="code-num">5</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tok-str">'Arquitectura Matrícula UNSCH'</span><span class="tok-pun">,</span></span></div>
-						<div class="code-line"><span class="code-num">6</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tok-str">'Personalización Windows (.NET)'</span><span class="tok-pun">,</span></span></div>
-						<div class="code-line"><span class="code-num">7</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tok-str">'Investigación NLP Multilingüe BERT'</span><span class="tok-pun">,</span></span></div>
-						<div class="code-line"><span class="code-num">8</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tok-str">'Cremoso POS (.NET + MySQL)'</span></span></div>
-						<div class="code-line"><span class="code-num">9</span><span>&nbsp;&nbsp;<span class="tok-pun">],</span></span></div>
-						<div class="code-line"><span class="code-num">10</span><span>&nbsp;&nbsp;<span class="tok-key">objetivo</span><span class="tok-pun">:</span> <span class="tok-str">'Dar vida a las ideas con código'</span></span></div>
-						<div class="code-line"><span class="code-num">11</span><span><span class="tok-pun">};</span></span></div>
+					<div class="hero-code-block" id="heroCodeBlock" role="region"
+						aria-label="Perfil técnico en TypeScript">
+						<div class="code-line"><span class="code-num">1</span><span><span class="tok-kw">const</span> <span class="tok-var">developer</span> <span class="tok-pun">=</span> <span class="tok-pun">{</span></span></div>
+						<div class="code-line"><span class="code-num">2</span><span>&nbsp;&nbsp;<span class="tok-key">rol</span><span class="tok-pun">:</span> <span class="tok-str">'Full Stack &amp; .NET'</span><span class="tok-pun">,</span></span></div>
+						<div class="code-line"><span class="code-num">3</span><span>&nbsp;&nbsp;<span class="tok-key">edge</span><span class="tok-pun">:</span> <span class="tok-pun">[</span><span class="tok-str">'React'</span><span class="tok-pun">,</span> <span class="tok-str">'Hono'</span><span class="tok-pun">,</span> <span class="tok-str">'Cloudflare D1'</span><span class="tok-pun">],</span></span></div>
+						<div class="code-line"><span class="code-num">4</span><span>&nbsp;&nbsp;<span class="tok-key">desktop</span><span class="tok-pun">:</span> <span class="tok-pun">[</span><span class="tok-str">'C#'</span><span class="tok-pun">,</span> <span class="tok-str">'.NET'</span><span class="tok-pun">,</span> <span class="tok-str">'WPF'</span><span class="tok-pun">,</span> <span class="tok-str">'MySQL'</span><span class="tok-pun">],</span></span></div>
+						<div class="code-line"><span class="code-num">5</span><span>&nbsp;&nbsp;<span class="tok-key">ia</span><span class="tok-pun">:</span> <span class="tok-pun">[</span><span class="tok-str">'Python'</span><span class="tok-pun">,</span> <span class="tok-str">'PyTorch'</span><span class="tok-pun">,</span> <span class="tok-str">'Transformers'</span><span class="tok-pun">],</span></span></div>
+						<div class="code-line"><span class="code-num">6</span><span>&nbsp;&nbsp;<span class="tok-key">enProduccion</span><span class="tok-pun">:</span> <span class="tok-str">'<span id="heroTypedText">publigo.jhoncode.online</span>'</span><span class="typing-caret" aria-hidden="true"></span></span></div>
+						<div class="code-line"><span class="code-num">7</span><span><span class="tok-pun">};</span></span></div>
 					</div>
 
 					<div class="hero-card-footer">
-						<span>Stack principal</span>
+						<span>En vivo</span>
 						<div class="hero-card-stack-mini">
+							<a href="https://publigo.jhoncode.online/" target="_blank" rel="noopener noreferrer"
+								class="mini-pill mini-pill-link">PubliGoo ↗</a>
+							<span class="mini-pill">Cloudflare</span>
 							<span class="mini-pill">.NET / C#</span>
-							<span class="mini-pill">MySQL</span>
-							<span class="mini-pill">React</span>
-							<span class="mini-pill">Python</span>
 						</div>
 					</div>
 				</aside>
@@ -254,80 +267,17 @@
 		</section>
 
 		<!-- ================================================================
-		     SERVICES / SPECIALTIES SECTION
-		     ================================================================ -->
-		<section id="servicios" class="section">
-			<div class="container">
-				<div class="section-header reveal">
-					<span class="section-eyebrow">01 // Especialidades</span>
-					<h2 class="section-title">Qué Construyo</h2>
-					<p class="section-subtitle">
-						Convierto necesidades operativas y de negocio en software confiable, claro y mantenible,
-						abarcando desde el modelado de datos hasta interfaces listas para producción.
-					</p>
-				</div>
-
-				<div class="services-grid">
-					<article class="service-card reveal">
-						<span class="service-num" aria-hidden="true">01</span>
-						<div class="service-icon"><i class="fas fa-cash-register" aria-hidden="true"></i></div>
-						<h3 class="service-title">Sistemas Empresariales &amp; POS</h3>
-						<p class="service-desc">
-							Aplicaciones de escritorio y control comercial en <strong>.NET / C#</strong> y
-							<strong>MySQL</strong> orientadas a precisión transaccional y operación continua.
-						</p>
-						<ul class="service-list">
-							<li>Punto de venta (POS), cobro rápido y facturación</li>
-							<li>Gestión de inventarios, insumos y stock crítico</li>
-							<li>Reportes operativos, caja diaria y trazabilidad</li>
-						</ul>
-					</article>
-
-					<article class="service-card reveal">
-						<span class="service-num" aria-hidden="true">02</span>
-						<div class="service-icon"><i class="fas fa-code" aria-hidden="true"></i></div>
-						<h3 class="service-title">Desarrollo Web Full Stack</h3>
-						<p class="service-desc">
-							Plataformas web modernas con <strong>React</strong>, <strong>JavaScript</strong>,
-							<strong>Node.js</strong> y <strong>Firebase</strong> pensadas para velocidad y claridad.
-						</p>
-						<ul class="service-list">
-							<li>Interfaces responsive, accesibles y multi-dispositivo</li>
-							<li>Dashboards administrativos e integración de APIs</li>
-							<li>Sincronización en tiempo real con Firestore y SQL</li>
-						</ul>
-					</article>
-
-					<article class="service-card reveal">
-						<span class="service-num" aria-hidden="true">03</span>
-						<div class="service-icon"><i class="fas fa-brain" aria-hidden="true"></i></div>
-						<h3 class="service-title">IA Aplicada &amp; Datos</h3>
-						<p class="service-desc">
-							Soluciones analíticas y predictivas con <strong>Python</strong> y
-							<strong>Machine Learning</strong> que transforman datos históricos en decisiones accionables.
-						</p>
-						<ul class="service-list">
-							<li>Modelos predictivos de series temporales y demanda</li>
-							<li>Análisis espaciotemporal y mapas de calor urbanos</li>
-							<li>Tableros analíticos para monitoreo de indicadores</li>
-						</ul>
-					</article>
-				</div>
-			</div>
-		</section>
-
-		<!-- ================================================================
-		     PROJECTS SECTION
+		     02. PROJECTS SECTION — DEMOSTRACIONES Y RESULTADOS
 		     ================================================================ -->
 		<section id="proyectos" class="section">
 			<div class="container">
 				<div class="section-header-row reveal">
 					<div>
-						<span class="section-eyebrow">02 // Portafolio</span>
+						<span class="section-eyebrow">01 // Portafolio</span>
 						<h2 class="section-title">Proyectos Destacados</h2>
 						<p class="section-subtitle">
-							Arquitectura de sistemas, aplicaciones empresariales, investigación en IA/NLP y herramientas
-							web diseñadas con enfoque en usabilidad, rendimiento y solución de necesidades reales.
+							Soluciones reales en producción, propuestas de arquitectura modular en Cloudflare, software
+							de escritorio en .NET e investigación aplicada en NLP.
 						</p>
 					</div>
 
@@ -335,140 +285,109 @@
 						<div class="filter-bar" role="tablist" aria-label="Filtrar proyectos por categoría">
 							<button class="filter-btn active" type="button" data-filter="all" role="tab"
 								aria-selected="true">Todos</button>
-							<button class="filter-btn" type="button" data-filter="sistemas" role="tab"
-								aria-selected="false">Sistemas &amp; .NET</button>
-							<button class="filter-btn" type="button" data-filter="ia" role="tab"
-								aria-selected="false">IA &amp; Investigación</button>
 							<button class="filter-btn" type="button" data-filter="web" role="tab"
-								aria-selected="false">Web &amp; Herramientas</button>
+								aria-selected="false">Web &amp; Cloud</button>
+							<button class="filter-btn" type="button" data-filter="sistemas" role="tab"
+								aria-selected="false">.NET &amp; Desktop</button>
+							<button class="filter-btn" type="button" data-filter="ia" role="tab"
+								aria-selected="false">IA &amp; NLP</button>
 						</div>
-						<p id="projectsCount" class="projects-count" aria-live="polite">Mostrando 3 de 9 proyectos</p>
+						<p id="projectsCount" class="projects-count" aria-live="polite">Mostrando 3 de 6 proyectos</p>
 					</div>
 				</div>
 
 				<div class="projects-grid">
-					<!-- Proyecto 1: Mejora de Matrícula UNSCH — Arquitectura -->
-					<article class="project-card reveal modal-trigger" data-category="sistemas"
-						data-project="matricula-unsch" tabindex="0" role="button"
-						aria-label="Ver caso de estudio de Mejora de Matrícula UNSCH Arquitectura">
-						<div class="project-media">
-							<span class="project-status status-featured">
-								<i class="fas fa-sitemap" aria-hidden="true"></i> Arquitectura
+					<!-- 01. PubliGoo (Live Production App) -->
+					<article class="project-card glow-card reveal" data-category="web" data-project="publigoo">
+						<div class="project-media modal-trigger" data-project="publigoo" tabindex="0" role="button"
+							aria-label="Ver detalles de PubliGoo">
+							<span class="project-status status-live">
+								<span class="status-pulse-mini" aria-hidden="true"></span> En producción
 							</span>
-							<img src="img/proyecto_matricula_unsch.jpg"
-								alt="Dashboard de arquitectura de alto nivel para la mejora del sistema de matrícula UNSCH"
-								loading="lazy" decoding="async">
-							<div class="project-media-overlay" aria-hidden="true"></div>
-						</div>
-						<div class="project-body">
-							<div class="project-top-meta">
-								<span class="project-kicker">UNSCH · Arquitectura</span>
-								<span class="project-year">2025</span>
-							</div>
-							<h3 class="project-title">Mejora de Matrícula UNSCH — Arquitectura</h3>
-							<p class="project-desc">
-								Propuesta de rediseño del sistema de matrícula universitaria en la UNSCH con
-								arquitectura de alto nivel: balanceo de carga, colas virtuales, caché distribuido y alta
-								disponibilidad.
-							</p>
-							<div class="project-tags">
-								<span class="tech-tag">Arquitectura</span>
-								<span class="tech-tag">Alta Concurrencia</span>
-								<span class="tech-tag">Redis / SQL</span>
-								<span class="tech-tag">Cloud</span>
-							</div>
-							<div class="project-footer">
-								<span class="project-action">
-									<span>Ver caso de estudio</span>
-									<i class="fas fa-arrow-right" aria-hidden="true"></i>
-								</span>
-							</div>
-						</div>
-					</article>
-
-					<!-- Proyecto 2: Análisis Multilingüe de Síntomas Depresivos (BERT) -->
-					<article class="project-card reveal modal-trigger" data-category="ia" data-project="bert-depresion"
-						tabindex="0" role="button"
-						aria-label="Ver caso de estudio de Análisis Multilingüe de Síntomas Depresivos con BERT">
-						<div class="project-media">
-							<span class="project-status status-ai">
-								<i class="fas fa-microscope" aria-hidden="true"></i> Investigación NLP
-							</span>
-							<img src="img/proyecto_bert_depresion.jpg"
-								alt="Panel analítico de investigación NLP multilingüe con modelos BERT para detección de síntomas depresivos"
-								loading="lazy" decoding="async">
-							<div class="project-media-overlay" aria-hidden="true"></div>
-						</div>
-						<div class="project-body">
-							<div class="project-top-meta">
-								<span class="project-kicker">NLP · Modelos BERT</span>
-								<span class="project-year">2025</span>
-							</div>
-							<h3 class="project-title">Análisis Multilingüe de Síntomas Depresivos (BERT)</h3>
-							<p class="project-desc">
-								Investigación aplicada en NLP sobre la capacidad predictiva multilingüe de modelos BERT
-								(mBERT, XLM-RoBERTa y BETO) para la detección temprana de síntomas depresivos en textos.
-							</p>
-							<div class="project-tags">
-								<span class="tech-tag">BERT / NLP</span>
-								<span class="tech-tag">Python</span>
-								<span class="tech-tag">Multilingüe</span>
-								<span class="tech-tag">Deep Learning</span>
-							</div>
-							<div class="project-footer">
-								<span class="project-action">
-									<span>Ver caso de estudio</span>
-									<i class="fas fa-arrow-right" aria-hidden="true"></i>
-								</span>
-							</div>
-						</div>
-					</article>
-
-					<!-- Proyecto 3: Personalización de Windows con .NET -->
-					<article class="project-card reveal modal-trigger" data-category="sistemas"
-						data-project="windows-net" tabindex="0" role="button"
-						aria-label="Ver caso de estudio de Personalización de Windows con .NET">
-						<div class="project-media">
-							<span class="project-status status-featured">
-								<i class="fab fa-windows" aria-hidden="true"></i> .NET Desktop
-							</span>
-							<img src="img/proyecto_windows_net.jpg"
-								alt="Interfaz nativa en .NET y C# para personalización avanzada de Windows" loading="lazy"
+							<img src="img/proyecto_publigoo.jpg"
+								alt="Interfaz de PubliGoo desplegada en publigo.jhoncode.online" loading="lazy"
 								decoding="async">
 							<div class="project-media-overlay" aria-hidden="true"></div>
 						</div>
 						<div class="project-body">
 							<div class="project-top-meta">
-								<span class="project-kicker">.NET · Windows UI</span>
-								<span class="project-year">2025</span>
+								<span class="project-kicker">01 · Full Stack Edge</span>
+								<span class="project-year">2026</span>
 							</div>
-							<h3 class="project-title">Personalización de Windows con .NET</h3>
+							<h3 class="project-title">PubliGoo — Plataforma Web en Cloudflare</h3>
 							<p class="project-desc">
-								Aplicación nativa para Windows desarrollada en .NET y C# que permite personalizar temas,
-								barra de tareas Acrylic/Mica, widgets flotantes y perfiles del entorno con mínimo
-								consumo.
+								Aplicación web en producción para publicación y gestión de anuncios y servicios.
+								Construida con React en el frontend y API rápida en Hono sobre Cloudflare Workers y D1.
 							</p>
 							<div class="project-tags">
-								<span class="tech-tag">.NET</span>
-								<span class="tech-tag">C#</span>
-								<span class="tech-tag">WPF / Win32</span>
-								<span class="tech-tag">UI Nativa</span>
+								<span class="tech-tag">React</span>
+								<span class="tech-tag">Hono</span>
+								<span class="tech-tag">Cloudflare</span>
+								<span class="tech-tag">D1</span>
 							</div>
-							<div class="project-footer">
-								<span class="project-action">
-									<span>Ver caso de estudio</span>
-									<i class="fas fa-arrow-right" aria-hidden="true"></i>
-								</span>
+							<div class="project-actions-row">
+								<a href="https://publigo.jhoncode.online/" target="_blank" rel="noopener noreferrer"
+									class="project-action-btn project-action-primary">
+									<i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+									<span>Ver demo</span>
+								</a>
+								<button type="button" class="project-action-btn modal-trigger" data-project="publigoo">
+									<i class="fas fa-layer-group" aria-hidden="true"></i>
+									<span>Ver detalles</span>
+								</button>
 							</div>
 						</div>
 					</article>
 
-					<!-- Proyecto 4: Cremoso -->
-					<article class="project-card reveal modal-trigger" data-category="sistemas" data-project="cremoso"
-						tabindex="0" role="button" aria-label="Ver caso de estudio de Cremoso Sistema POS">
-						<div class="project-media">
+					<!-- 02. Sistema de Matrícula UNSCH (Monolito Modular en Cloudflare) -->
+					<article class="project-card glow-card reveal" data-category="web" data-project="matricula-unsch">
+						<div class="project-media modal-trigger" data-project="matricula-unsch" tabindex="0"
+							role="button" aria-label="Ver detalles del Sistema de Matrícula UNSCH">
 							<span class="project-status status-featured">
-								<i class="fas fa-mug-hot" aria-hidden="true"></i> Destacado
+								<i class="fas fa-sitemap" aria-hidden="true"></i> Monolito Modular
+							</span>
+							<img src="img/proyecto_matricula_unsch.jpg"
+								alt="Diagrama conceptual de arquitectura monolito modular en Cloudflare para Matrícula UNSCH"
+								loading="lazy" decoding="async">
+							<div class="project-media-overlay" aria-hidden="true"></div>
+						</div>
+						<div class="project-body">
+							<div class="project-top-meta">
+								<span class="project-kicker">02 · Arquitectura UNSCH</span>
+								<span class="project-year">2025–2026</span>
+							</div>
+							<h3 class="project-title">Sistema de Matrícula UNSCH</h3>
+							<p class="project-desc">
+								Propuesta moderna basada en monolito modular sobre Cloudflare Workers, Hono y
+								TypeScript, con D1, caché KV y validación con pruebas Playwright y k6.
+							</p>
+							<div class="project-tags">
+								<span class="tech-tag">Arquitectura</span>
+								<span class="tech-tag">Cloudflare</span>
+								<span class="tech-tag">TypeScript</span>
+								<span class="tech-tag">k6 / Playwright</span>
+							</div>
+							<div class="project-actions-row">
+								<a href="https://github.com/jhon-ever13" target="_blank" rel="noopener noreferrer"
+									class="project-action-btn">
+									<i class="fab fa-github" aria-hidden="true"></i>
+									<span>Código fuente</span>
+								</a>
+								<button type="button" class="project-action-btn project-action-primary modal-trigger"
+									data-project="matricula-unsch">
+									<i class="fas fa-layer-group" aria-hidden="true"></i>
+									<span>Ver detalles</span>
+								</button>
+							</div>
+						</div>
+					</article>
+
+					<!-- 03. Cremoso POS (.NET + MySQL) -->
+					<article class="project-card glow-card reveal" data-category="sistemas" data-project="cremoso">
+						<div class="project-media modal-trigger" data-project="cremoso" tabindex="0" role="button"
+							aria-label="Ver detalles de Cremoso POS">
+							<span class="project-status status-featured">
+								<i class="fas fa-mug-hot" aria-hidden="true"></i> .NET + MySQL
 							</span>
 							<img src="img/proyecto_cremoso.jpg" alt="Interfaz del sistema POS Cremoso para cafetería"
 								loading="lazy" decoding="async">
@@ -476,209 +395,159 @@
 						</div>
 						<div class="project-body">
 							<div class="project-top-meta">
-								<span class="project-kicker">Sistemas · POS</span>
+								<span class="project-kicker">03 · Sistema POS</span>
 								<span class="project-year">2025</span>
 							</div>
-							<h3 class="project-title">Cremoso — Gestión y POS para Cafetería</h3>
+							<h3 class="project-title">Cremoso POS — Gestión de Cafetería</h3>
 							<p class="project-desc">
-								Aplicación de punto de venta y administración comercial en .NET con base de datos MySQL.
-								Integra control de pedidos en mostrador, inventario de insumos y reportes de ventas.
+								Sistema de punto de venta, inventario de insumos y control de ventas diarias en C# /
+								.NET con MySQL, orientado a agilidad en mostrador y trazabilidad comercial.
 							</p>
 							<div class="project-tags">
-								<span class="tech-tag">.NET</span>
 								<span class="tech-tag">C#</span>
+								<span class="tech-tag">.NET</span>
 								<span class="tech-tag">MySQL</span>
 								<span class="tech-tag">POS</span>
 							</div>
-							<div class="project-footer">
-								<span class="project-action">
-									<span>Ver caso de estudio</span>
-									<i class="fas fa-arrow-right" aria-hidden="true"></i>
-								</span>
+							<div class="project-actions-row">
+								<a href="https://github.com/jhon-ever13" target="_blank" rel="noopener noreferrer"
+									class="project-action-btn">
+									<i class="fab fa-github" aria-hidden="true"></i>
+									<span>Código fuente</span>
+								</a>
+								<button type="button" class="project-action-btn project-action-primary modal-trigger"
+									data-project="cremoso">
+									<i class="fas fa-play-circle" aria-hidden="true"></i>
+									<span>Ver detalles</span>
+								</button>
 							</div>
 						</div>
 					</article>
 
-					<!-- Proyecto 5: IA Tráfico Ayacucho -->
-					<article class="project-card reveal modal-trigger" data-category="ia" data-project="ia-trafico"
-						tabindex="0" role="button"
-						aria-label="Ver caso de estudio de Modelo IA de Tráfico en Ayacucho">
-						<div class="project-media">
+					<!-- 04. Investigación Multilingüe NLP (Transformers / BERT) -->
+					<article class="project-card glow-card reveal" data-category="ia" data-project="bert-depresion">
+						<div class="project-media modal-trigger" data-project="bert-depresion" tabindex="0"
+							role="button" aria-label="Ver detalles de Investigación Multilingüe NLP">
 							<span class="project-status status-ai">
-								<i class="fas fa-brain" aria-hidden="true"></i> Inteligencia Artificial
+								<i class="fas fa-microscope" aria-hidden="true"></i> Investigación NLP
 							</span>
-							<img src="img/proyecto_ia_trafico.jpg"
-								alt="Dashboard analítico del modelo de IA para predicción de tráfico en Ayacucho"
+							<img src="img/proyecto_bert_depresion.jpg"
+								alt="Diagrama experimental ilustrativo de evaluación NLP multilingüe con modelos BERT"
 								loading="lazy" decoding="async">
 							<div class="project-media-overlay" aria-hidden="true"></div>
 						</div>
 						<div class="project-body">
 							<div class="project-top-meta">
-								<span class="project-kicker">IA · Movilidad</span>
-								<span class="project-year">2025</span>
+								<span class="project-kicker">04 · NLP Multilingüe</span>
+								<span class="project-year">2025–2026</span>
 							</div>
-							<h3 class="project-title">IA: Predicción de Tráfico en Ayacucho</h3>
+							<h3 class="project-title">Investigación Multilingüe en Síntomas Depresivos</h3>
 							<p class="project-desc">
-								Modelo predictivo de aprendizaje automático para anticipar picos de congestión vehicular
-								en arterias críticas de Ayacucho mediante análisis espaciotemporal y mapas de calor.
+								Estudio experimental comparando modelos Transformer (mBERT, XLM-RoBERTa y BETO) para
+								analizar capacidad predictiva por idioma y transferencia cross-lingual.
 							</p>
 							<div class="project-tags">
 								<span class="tech-tag">Python</span>
-								<span class="tech-tag">Machine Learning</span>
-								<span class="tech-tag">Data Science</span>
+								<span class="tech-tag">Transformers</span>
+								<span class="tech-tag">PyTorch</span>
+								<span class="tech-tag">NLP</span>
 							</div>
-							<div class="project-footer">
-								<span class="project-action">
-									<span>Ver caso de estudio</span>
-									<i class="fas fa-arrow-right" aria-hidden="true"></i>
-								</span>
+							<div class="project-actions-row">
+								<a href="https://github.com/jhon-ever13" target="_blank" rel="noopener noreferrer"
+									class="project-action-btn">
+									<i class="fab fa-github" aria-hidden="true"></i>
+									<span>Código fuente</span>
+								</a>
+								<button type="button" class="project-action-btn project-action-primary modal-trigger"
+									data-project="bert-depresion">
+									<i class="fas fa-layer-group" aria-hidden="true"></i>
+									<span>Ver detalles</span>
+								</button>
 							</div>
 						</div>
 					</article>
 
-					<!-- Proyecto 6: WashFlow Lavandería -->
-					<article class="project-card reveal modal-trigger" data-category="sistemas"
-						data-project="lavanderia" tabindex="0" role="button"
-						aria-label="Ver caso de estudio de WashFlow Sistema para Lavandería">
-						<div class="project-media">
-							<span class="project-status status-progress">
-								<i class="fas fa-code-branch" aria-hidden="true"></i> En desarrollo
+					<!-- 05. Personalización de Windows con .NET -->
+					<article class="project-card glow-card reveal" data-category="sistemas" data-project="windows-net">
+						<div class="project-media modal-trigger" data-project="windows-net" tabindex="0" role="button"
+							aria-label="Ver detalles de Personalización de Windows con .NET">
+							<span class="project-status status-featured">
+								<i class="fab fa-windows" aria-hidden="true"></i> C# · WPF · Win32
 							</span>
-							<img src="img/proyecto_lavanderia.jpg"
-								alt="Panel administrativo WashFlow para control operativo de lavandería" loading="lazy"
+							<img src="img/proyecto_windows_net.jpg"
+								alt="Interfaz nativa en C# WPF para personalización de Windows" loading="lazy"
 								decoding="async">
 							<div class="project-media-overlay" aria-hidden="true"></div>
 						</div>
 						<div class="project-body">
 							<div class="project-top-meta">
-								<span class="project-kicker">Full Stack · Gestión</span>
-								<span class="project-year">En curso</span>
+								<span class="project-kicker">05 · Windows Desktop</span>
+								<span class="project-year">2025</span>
 							</div>
-							<h3 class="project-title">WashFlow — Sistema para Lavandería</h3>
+							<h3 class="project-title">Personalización de Windows con .NET</h3>
 							<p class="project-desc">
-								Plataforma operativa para trazabilidad de prendas por etapas (recepción, lavado, secado,
-								planchado y entrega), directorio de clientes, tickets y control de pagos.
+								Utilidad nativa en C#, WPF y APIs Win32/DWM para configurar efectos Acrylic/Mica,
+								perfiles visuales, widgets ligeros y ajustes del entorno Windows.
 							</p>
 							<div class="project-tags">
-								<span class="tech-tag">Full Stack</span>
-								<span class="tech-tag">Base de Datos</span>
-								<span class="tech-tag">Operaciones</span>
+								<span class="tech-tag">C#</span>
+								<span class="tech-tag">WPF</span>
+								<span class="tech-tag">Win32</span>
+								<span class="tech-tag">.NET</span>
 							</div>
-							<div class="project-footer">
-								<span class="project-action">
-									<span>Ver caso de estudio</span>
-									<i class="fas fa-arrow-right" aria-hidden="true"></i>
-								</span>
+							<div class="project-actions-row">
+								<a href="https://github.com/jhon-ever13" target="_blank" rel="noopener noreferrer"
+									class="project-action-btn">
+									<i class="fab fa-github" aria-hidden="true"></i>
+									<span>Código fuente</span>
+								</a>
+								<button type="button" class="project-action-btn project-action-primary modal-trigger"
+									data-project="windows-net">
+									<i class="fas fa-play-circle" aria-hidden="true"></i>
+									<span>Ver detalles</span>
+								</button>
 							</div>
 						</div>
 					</article>
 
-					<!-- Proyecto 7: JhoNote -->
-					<article class="project-card reveal modal-trigger" data-category="web" data-project="jhonote"
-						tabindex="0" role="button" aria-label="Ver caso de estudio de JhoNote App de Notas">
-						<div class="project-media">
+					<!-- 06. JhoNote -->
+					<article class="project-card glow-card reveal" data-category="web" data-project="jhonote">
+						<div class="project-media modal-trigger" data-project="jhonote" tabindex="0" role="button"
+							aria-label="Ver detalles de JhoNote">
 							<span class="project-status status-web">
 								<i class="fab fa-react" aria-hidden="true"></i> React App
 							</span>
 							<img src="img/proyecto2.png"
-								alt="Dashboard de JhoNote mostrando estadísticas y calendario de notas" loading="lazy"
+								alt="Dashboard de JhoNote con métricas de avance y calendario de notas" loading="lazy"
 								decoding="async">
 							<div class="project-media-overlay" aria-hidden="true"></div>
 						</div>
 						<div class="project-body">
 							<div class="project-top-meta">
-								<span class="project-kicker">React · Productividad</span>
+								<span class="project-kicker">06 · Productividad Web</span>
 								<span class="project-year">2026</span>
 							</div>
 							<h3 class="project-title">JhoNote — Dashboard de Notas</h3>
 							<p class="project-desc">
-								Aplicación web para organización personal con panel de métricas de progreso, calendario
-								interactivo, notas fijadas por prioridad y acciones rápidas.
+								Aplicación web en React y JavaScript para organización académica y personal con
+								estadísticas de avance, calendario mensual y notas fijadas por prioridad.
 							</p>
 							<div class="project-tags">
 								<span class="tech-tag">React</span>
 								<span class="tech-tag">JavaScript</span>
 								<span class="tech-tag">Dashboard UI</span>
 							</div>
-							<div class="project-footer">
-								<span class="project-action">
-									<span>Ver caso de estudio</span>
-									<i class="fas fa-arrow-right" aria-hidden="true"></i>
-								</span>
-							</div>
-						</div>
-					</article>
-
-					<!-- Proyecto 8: Tab Audio Recorder MP3 -->
-					<article class="project-card reveal modal-trigger" data-category="web" data-project="chrome-ext"
-						tabindex="0" role="button"
-						aria-label="Ver caso de estudio de Tab Audio Recorder MP3 Extensión de Chrome">
-						<div class="project-media">
-							<span class="project-status status-web">
-								<i class="fab fa-chrome" aria-hidden="true"></i> Extensión Chrome
-							</span>
-							<img src="img/proyecto3.png"
-								alt="Extensión de Chrome Tab Audio Recorder MP3 capturando audio de pestaña"
-								loading="lazy" decoding="async">
-							<div class="project-media-overlay" aria-hidden="true"></div>
-						</div>
-						<div class="project-body">
-							<div class="project-top-meta">
-								<span class="project-kicker">Chrome Extension</span>
-								<span class="project-year">2025</span>
-							</div>
-							<h3 class="project-title">Tab Audio Recorder MP3</h3>
-							<p class="project-desc">
-								Extensión para Google Chrome que captura el audio directo de una pestaña activa con
-								temporizador en tiempo real y exportación directa a formato MP3.
-							</p>
-							<div class="project-tags">
-								<span class="tech-tag">JavaScript</span>
-								<span class="tech-tag">Chrome API</span>
-								<span class="tech-tag">Audio Capture</span>
-							</div>
-							<div class="project-footer">
-								<span class="project-action">
-									<span>Ver caso de estudio</span>
-									<i class="fas fa-arrow-right" aria-hidden="true"></i>
-								</span>
-							</div>
-						</div>
-					</article>
-
-					<!-- Proyecto 9: Portafolio Web -->
-					<article class="project-card reveal modal-trigger" data-category="web" data-project="portfolio"
-						tabindex="0" role="button" aria-label="Ver caso de estudio del Portafolio Personal Web">
-						<div class="project-media">
-							<span class="project-status status-web">
-								<i class="fas fa-globe" aria-hidden="true"></i> Arquitectura Web
-							</span>
-							<img src="img/proyecto1.png"
-								alt="Vista previa de versión anterior del portafolio personal YoSoyJhon" loading="lazy"
-								decoding="async">
-							<div class="project-media-overlay" aria-hidden="true"></div>
-						</div>
-						<div class="project-body">
-							<div class="project-top-meta">
-								<span class="project-kicker">Web · Tiempo Real</span>
-								<span class="project-year">2024–2026</span>
-							</div>
-							<h3 class="project-title">Portafolio Personal &amp; Libro de Visitas</h3>
-							<p class="project-desc">
-								Evolución de mi identidad digital web con diseño responsive, tema claro/oscuro
-								persistente, catálogo interactivo y libro de visitas en vivo con Firebase Firestore.
-							</p>
-							<div class="project-tags">
-								<span class="tech-tag">HTML5</span>
-								<span class="tech-tag">CSS3</span>
-								<span class="tech-tag">JavaScript</span>
-								<span class="tech-tag">Firebase</span>
-							</div>
-							<div class="project-footer">
-								<span class="project-action">
-									<span>Ver caso de estudio</span>
-									<i class="fas fa-arrow-right" aria-hidden="true"></i>
-								</span>
+							<div class="project-actions-row">
+								<a href="https://github.com/jhon-ever13" target="_blank" rel="noopener noreferrer"
+									class="project-action-btn">
+									<i class="fab fa-github" aria-hidden="true"></i>
+									<span>Código fuente</span>
+								</a>
+								<button type="button" class="project-action-btn project-action-primary modal-trigger"
+									data-project="jhonote">
+									<i class="fas fa-layer-group" aria-hidden="true"></i>
+									<span>Ver detalles</span>
+								</button>
 							</div>
 						</div>
 					</article>
@@ -687,7 +556,7 @@
 				<div class="projects-more-wrap" id="projectsMoreWrap">
 					<button id="toggleMoreProjects" class="btn btn-secondary projects-more-btn" type="button"
 						aria-expanded="false">
-						<span id="toggleMoreProjectsText">Ver más proyectos (+6)</span>
+						<span id="toggleMoreProjectsText">Ver todos los proyectos (+3)</span>
 						<svg class="projects-more-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none"
 							stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
 							aria-hidden="true">
@@ -699,123 +568,186 @@
 		</section>
 
 		<!-- ================================================================
-		     TECH STACK SECTION
+		     03. ABOUT SECTION — IDENTIDAD Y FORMACIÓN (CONCISA)
+		     ================================================================ -->
+		<section id="sobre-mi" class="section">
+			<div class="container">
+				<div class="section-header reveal">
+					<span class="section-eyebrow">02 // Identidad</span>
+					<h2 class="section-title">Sobre Mí</h2>
+					<p class="section-subtitle">
+						Enfoque ingenieril orientado a resolver problemas reales con código mantenible, buenas
+						decisiones arquitectónicas y entregas verificables.
+					</p>
+				</div>
+
+				<div class="about-focused-grid">
+					<div class="about-portrait-card glow-card reveal">
+						<div class="about-portrait-frame">
+							<img src="img/jhon.jpg" alt="Retrato profesional de Jhon Espinoza Nuñez" loading="lazy"
+								decoding="async">
+						</div>
+						<div class="about-portrait-info">
+							<h3>Jhon Ever Espinoza Nuñez</h3>
+							<p>Ingeniería de Sistemas · UNSCH</p>
+							<div class="about-quick-meta">
+								<span><i class="fas fa-location-dot" aria-hidden="true"></i> Ayacucho, Perú</span>
+								<span><i class="fas fa-briefcase" aria-hidden="true"></i> Prácticas / Junior</span>
+							</div>
+						</div>
+					</div>
+
+					<div class="about-narrative reveal">
+						<p>
+							Soy estudiante de <strong>Ingeniería de Sistemas en la Universidad Nacional de San
+							Cristóbal de Huamanga (UNSCH)</strong>. Disfruto diseñar soluciones completas: desde el
+							modelado de datos y el backend hasta interfaces rápidas pensadas para usuarios reales.
+						</p>
+						<p>
+							Mi trabajo combina desarrollo web moderno en el ecosistema <strong>React + Hono +
+							Cloudflare</strong>, software de escritorio y gestión comercial en <strong>C# / .NET y
+							MySQL</strong>, e investigación aplicada en procesamiento de lenguaje natural con
+							<strong>Python y Transformers</strong>.
+						</p>
+						<p>
+							<strong>Objetivo profesional:</strong> integrarme a un equipo de ingeniería en modalidad
+							de prácticas preprofesionales o rol junior donde pueda aportar valor desde el primer día y
+							seguir profundizando en arquitectura web, nube y calidad de software.
+						</p>
+
+						<div class="about-highlights-grid">
+							<div class="about-highlight-item">
+								<span class="about-highlight-label">Formación</span>
+								<strong>Ing. de Sistemas — UNSCH</strong>
+								<span>2022 – Presente · Ayacucho</span>
+							</div>
+							<div class="about-highlight-item">
+								<span class="about-highlight-label">Enfoque Técnico</span>
+								<strong>Full Stack, Cloud &amp; .NET</strong>
+								<span>Arquitectura modular, pruebas E2E y carga</span>
+							</div>
+							<div class="about-highlight-item">
+								<span class="about-highlight-label">Idiomas &amp; Colaboración</span>
+								<strong>Español nativo · Inglés técnico</strong>
+								<span>Git Flow, documentación y trabajo en equipo</span>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================================================================
+		     04. TECH STACK SECTION — LOGOS OFICIALES POR ESPECIALIDAD
 		     ================================================================ -->
 		<section id="stack" class="section">
 			<div class="container">
 				<div class="section-header reveal">
-					<span class="section-eyebrow">03 // Capacidades Técnicas</span>
+					<span class="section-eyebrow">03 // Herramientas y Conocimientos</span>
 					<h2 class="section-title">Stack Tecnológico</h2>
 					<p class="section-subtitle">
-						Ecosistema de lenguajes, frameworks y herramientas que integro en interfaces, sistemas de
-						gestión, arquitectura y ciencia de datos.
+						Tecnologías reales que utilizo en mis proyectos y puedo defender en una entrevista técnica,
+						organizadas por especialidad.
 					</p>
 				</div>
 
-				<div class="stack-grid">
-					<article class="stack-card stack-card--frontend reveal">
-						<div class="stack-card-head">
-							<div class="stack-icon" aria-hidden="true">
-								<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
-							</div>
-							<div class="stack-card-meta">
-								<div class="stack-card-title-row">
-									<h3>Frontend &amp; Interfaces</h3>
-									<span class="stack-count">5 techs</span>
-								</div>
-								<p>Diseño limpio, accesible y orientado a la experiencia de usuario</p>
-							</div>
+				<div class="stack-grid-7">
+					<!-- 1. Frontend -->
+					<article class="stack-card stack-card--frontend glow-card reveal">
+						<div class="stack-card-head-compact">
+							<h3>Frontend</h3>
+							<span class="stack-count">6</span>
 						</div>
-						<div class="stack-pills">
-							<span class="stack-pill"><span class="stack-pill-badge" aria-hidden="true">H5</span><span>HTML5</span></span>
-							<span class="stack-pill"><span class="stack-pill-badge" aria-hidden="true">C3</span><span>CSS3</span></span>
-							<span class="stack-pill"><span class="stack-pill-badge" aria-hidden="true">JS</span><span>JavaScript</span></span>
-							<span class="stack-pill"><span class="stack-pill-badge" aria-hidden="true">Rx</span><span>React</span></span>
-							<span class="stack-pill"><span class="stack-pill-badge" aria-hidden="true">UI</span><span>Responsive UI</span></span>
-						</div>
-						<div class="stack-card-foot">
-							<span class="stack-level"><span class="stack-dot" aria-hidden="true"></span>Producción</span>
-							<span class="stack-focus">UI Systems · Accesibilidad</span>
+						<div class="tech-logo-grid">
+							<span class="tech-logo-chip"><i class="devicon-react-original colored" aria-hidden="true"></i><span>React</span></span>
+							<span class="tech-logo-chip"><i class="devicon-javascript-plain colored" aria-hidden="true"></i><span>JavaScript</span></span>
+							<span class="tech-logo-chip"><i class="devicon-typescript-plain colored" aria-hidden="true"></i><span>TypeScript</span></span>
+							<span class="tech-logo-chip"><i class="devicon-tailwindcss-original colored" aria-hidden="true"></i><span>Tailwind CSS</span></span>
+							<span class="tech-logo-chip"><i class="devicon-html5-plain colored" aria-hidden="true"></i><span>HTML5</span></span>
+							<span class="tech-logo-chip"><i class="devicon-css3-plain colored" aria-hidden="true"></i><span>CSS3</span></span>
 						</div>
 					</article>
 
-					<article class="stack-card stack-card--backend reveal">
-						<div class="stack-card-head">
-							<div class="stack-icon" aria-hidden="true">
-								<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
-							</div>
-							<div class="stack-card-meta">
-								<div class="stack-card-title-row">
-									<h3>Backend &amp; Aplicaciones</h3>
-									<span class="stack-count">7 techs</span>
-								</div>
-								<p>Arquitectura de software, sistemas de escritorio y servicios web</p>
-							</div>
+					<!-- 2. Backend -->
+					<article class="stack-card stack-card--backend glow-card reveal">
+						<div class="stack-card-head-compact">
+							<h3>Backend</h3>
+							<span class="stack-count">4</span>
 						</div>
-						<div class="stack-pills">
-							<span class="stack-pill"><span class="stack-pill-badge" aria-hidden="true">C#</span><span>.NET / C#</span></span>
-							<span class="stack-pill"><span class="stack-pill-badge" aria-hidden="true">AR</span><span>Arquitectura de Software</span></span>
-							<span class="stack-pill"><span class="stack-pill-badge" aria-hidden="true">W</span><span>Windows / WPF</span></span>
-							<span class="stack-pill"><span class="stack-pill-badge" aria-hidden="true">Nd</span><span>Node.js</span></span>
-							<span class="stack-pill"><span class="stack-pill-badge" aria-hidden="true">Py</span><span>Python</span></span>
-							<span class="stack-pill"><span class="stack-pill-badge" aria-hidden="true">Cr</span><span>Chrome APIs</span></span>
-							<span class="stack-pill"><span class="stack-pill-badge" aria-hidden="true">AP</span><span>APIs REST</span></span>
-						</div>
-						<div class="stack-card-foot">
-							<span class="stack-level"><span class="stack-dot" aria-hidden="true"></span>Core Stack</span>
-							<span class="stack-focus">POS · Desktop · Microservicios</span>
+						<div class="tech-logo-grid">
+							<span class="tech-logo-chip"><i class="devicon-csharp-plain colored" aria-hidden="true"></i><span>C#</span></span>
+							<span class="tech-logo-chip"><i class="devicon-dotnetcore-plain colored" aria-hidden="true"></i><span>.NET</span></span>
+							<span class="tech-logo-chip"><i class="devicon-nodejs-plain colored" aria-hidden="true"></i><span>Node.js</span></span>
+							<span class="tech-logo-chip"><span class="tech-svg-mark mark-hono" aria-hidden="true">🔥</span><span>Hono</span></span>
 						</div>
 					</article>
 
-					<article class="stack-card stack-card--data reveal">
-						<div class="stack-card-head">
-							<div class="stack-icon" aria-hidden="true">
-								<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
-							</div>
-							<div class="stack-card-meta">
-								<div class="stack-card-title-row">
-									<h3>Bases de Datos &amp; Cloud</h3>
-									<span class="stack-count">4 techs</span>
-								</div>
-								<p>Persistencia estructurada, tiempo real y control de versiones</p>
-							</div>
+					<!-- 3. Bases de datos -->
+					<article class="stack-card stack-card--data glow-card reveal">
+						<div class="stack-card-head-compact">
+							<h3>Bases de datos</h3>
+							<span class="stack-count">4</span>
 						</div>
-						<div class="stack-pills">
-							<span class="stack-pill"><span class="stack-pill-badge" aria-hidden="true">SQ</span><span>MySQL</span></span>
-							<span class="stack-pill"><span class="stack-pill-badge" aria-hidden="true">DB</span><span>Modelado SQL</span></span>
-							<span class="stack-pill"><span class="stack-pill-badge" aria-hidden="true">FB</span><span>Firebase Firestore</span></span>
-							<span class="stack-pill"><span class="stack-pill-badge" aria-hidden="true">Gt</span><span>Git &amp; GitHub</span></span>
-						</div>
-						<div class="stack-card-foot">
-							<span class="stack-level"><span class="stack-dot" aria-hidden="true"></span>Infraestructura</span>
-							<span class="stack-focus">SQL · Realtime · CI/CD</span>
+						<div class="tech-logo-grid">
+							<span class="tech-logo-chip"><i class="devicon-mysql-original colored" aria-hidden="true"></i><span>MySQL</span></span>
+							<span class="tech-logo-chip"><i class="devicon-sqlite-plain colored" aria-hidden="true"></i><span>SQLite</span></span>
+							<span class="tech-logo-chip"><i class="devicon-cloudflare-plain colored" aria-hidden="true"></i><span>Cloudflare D1</span></span>
+							<span class="tech-logo-chip"><i class="devicon-firebase-plain colored" aria-hidden="true"></i><span>Firebase</span></span>
 						</div>
 					</article>
 
-					<article class="stack-card stack-card--ai reveal">
-						<div class="stack-card-head">
-							<div class="stack-icon" aria-hidden="true">
-								<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></svg>
-							</div>
-							<div class="stack-card-meta">
-								<div class="stack-card-title-row">
-									<h3>IA &amp; Ciencia de Datos</h3>
-									<span class="stack-count">6 techs</span>
-								</div>
-								<p>Modelado predictivo, NLP multilingüe e investigación basada en datos</p>
-							</div>
+					<!-- 4. Cloud y DevOps -->
+					<article class="stack-card stack-card--cloud glow-card reveal">
+						<div class="stack-card-head-compact">
+							<h3>Cloud y DevOps</h3>
+							<span class="stack-count">5</span>
 						</div>
-						<div class="stack-pills">
-							<span class="stack-pill"><span class="stack-pill-badge" aria-hidden="true">NL</span><span>BERT / NLP Multilingüe</span></span>
-							<span class="stack-pill"><span class="stack-pill-badge" aria-hidden="true">DL</span><span>Deep Learning</span></span>
-							<span class="stack-pill"><span class="stack-pill-badge" aria-hidden="true">ML</span><span>Machine Learning</span></span>
-							<span class="stack-pill"><span class="stack-pill-badge" aria-hidden="true">TS</span><span>Predicción Temporal</span></span>
-							<span class="stack-pill"><span class="stack-pill-badge" aria-hidden="true">GI</span><span>Análisis Espacial</span></span>
-							<span class="stack-pill"><span class="stack-pill-badge" aria-hidden="true">Py</span><span>Python Data Stack</span></span>
+						<div class="tech-logo-grid">
+							<span class="tech-logo-chip"><i class="devicon-cloudflare-plain colored" aria-hidden="true"></i><span>Cloudflare</span></span>
+							<span class="tech-logo-chip"><i class="devicon-cloudflareworkers-plain colored" aria-hidden="true"></i><span>Workers</span></span>
+							<span class="tech-logo-chip"><span class="tech-svg-mark mark-cf" aria-hidden="true">R2</span><span>R2 Storage</span></span>
+							<span class="tech-logo-chip"><span class="tech-svg-mark mark-cf" aria-hidden="true">KV</span><span>Workers KV</span></span>
+							<span class="tech-logo-chip"><i class="devicon-githubactions-plain colored" aria-hidden="true"></i><span>GitHub Actions</span></span>
 						</div>
-						<div class="stack-card-foot">
-							<span class="stack-level"><span class="stack-dot" aria-hidden="true"></span>Investigación</span>
-							<span class="stack-focus">Transformers · Analítica</span>
+					</article>
+
+					<!-- 5. Inteligencia artificial -->
+					<article class="stack-card stack-card--ai glow-card reveal">
+						<div class="stack-card-head-compact">
+							<h3>Inteligencia Artificial</h3>
+							<span class="stack-count">4</span>
+						</div>
+						<div class="tech-logo-grid">
+							<span class="tech-logo-chip"><i class="devicon-python-plain colored" aria-hidden="true"></i><span>Python</span></span>
+							<span class="tech-logo-chip"><i class="devicon-pytorch-original colored" aria-hidden="true"></i><span>PyTorch</span></span>
+							<span class="tech-logo-chip"><span class="tech-svg-mark mark-hf" aria-hidden="true">🤗</span><span>Transformers</span></span>
+							<span class="tech-logo-chip"><i class="devicon-scikitlearn-plain colored" aria-hidden="true"></i><span>Scikit-learn</span></span>
+						</div>
+					</article>
+
+					<!-- 6. Pruebas -->
+					<article class="stack-card stack-card--testing glow-card reveal">
+						<div class="stack-card-head-compact">
+							<h3>Pruebas y QA</h3>
+							<span class="stack-count">2</span>
+						</div>
+						<div class="tech-logo-grid">
+							<span class="tech-logo-chip"><i class="devicon-playwright-plain colored" aria-hidden="true"></i><span>Playwright</span></span>
+							<span class="tech-logo-chip"><i class="devicon-k6-original colored" aria-hidden="true"></i><span>k6</span></span>
+						</div>
+					</article>
+
+					<!-- 7. Herramientas -->
+					<article class="stack-card stack-card--tools glow-card reveal">
+						<div class="stack-card-head-compact">
+							<h3>Herramientas</h3>
+							<span class="stack-count">4</span>
+						</div>
+						<div class="tech-logo-grid">
+							<span class="tech-logo-chip"><i class="devicon-git-plain colored" aria-hidden="true"></i><span>Git</span></span>
+							<span class="tech-logo-chip"><i class="devicon-github-original" aria-hidden="true"></i><span>GitHub</span></span>
+							<span class="tech-logo-chip"><i class="devicon-vscode-plain colored" aria-hidden="true"></i><span>VS Code</span></span>
+							<span class="tech-logo-chip"><i class="devicon-visualstudio-plain colored" aria-hidden="true"></i><span>Visual Studio</span></span>
 						</div>
 					</article>
 				</div>
@@ -823,55 +755,109 @@
 		</section>
 
 		<!-- ================================================================
-		     ABOUT & TIMELINE SECTION
+		     05. EXPERIENCE, TIMELINE & GITHUB ACTIVITY
 		     ================================================================ -->
-		<section id="sobre-mi" class="section">
+		<section id="trayectoria" class="section">
 			<div class="container">
 				<div class="section-header reveal">
-					<span class="section-eyebrow">04 // Perfil &amp; Formación</span>
-					<h2 class="section-title">Sobre Mí y Trayectoria</h2>
+					<span class="section-eyebrow">04 // Trayectoria y Evidencia</span>
+					<h2 class="section-title">Experiencia, Logros y GitHub</h2>
 					<p class="section-subtitle">
-						Combinando formación universitaria en Ingeniería de Sistemas con práctica constante en software
-						de gestión, web e inteligencia artificial.
+						Formación universitaria, hitos técnicos verificables y actividad continua en repositorios.
 					</p>
 				</div>
 
-				<div class="about-grid">
-					<div class="about-narrative reveal">
-						<p>
-							Soy <strong>Jhon Ever Espinoza Nuñez</strong>, estudiante de <strong>Ingeniería de Sistemas</strong>
-							en la Universidad Nacional de San Cristóbal de Huamanga (Ayacucho, Perú). Me apasiona
-							transformar necesidades operativas en software claro, confiable y fácil de usar.
-						</p>
-						<p>
-							Mi experiencia se ha forjado diseñando y construyendo soluciones de principio a fin: desde
-							una propuesta de <strong>arquitectura de alto nivel para la matrícula universitaria en la
-							UNSCH</strong>, aplicaciones de personalización de <strong>Windows en .NET</strong> y
-							sistemas POS con <strong>MySQL</strong>, hasta investigación aplicada en <strong>NLP
-							multilingüe con modelos BERT</strong> sobre síntomas depresivos, modelos de <strong>Machine
-							Learning</strong> para tráfico urbano y plataformas web modernas.
-						</p>
-						<p>
-							Destaco por mi rápida adaptación a nuevos entornos técnicos, facilidad para el trabajo en
-							equipo y disciplina para aprender de forma continua. Actualmente busco una oportunidad para
-							aportar valor en un equipo profesional de desarrollo.
-						</p>
+				<div class="trajectory-grid">
+					<div class="timeline reveal" aria-label="Experiencia técnica y formación">
+						<article class="timeline-item glow-card">
+							<span class="timeline-dot active" aria-hidden="true"></span>
+							<div class="timeline-top">
+								<span class="timeline-date">2025 — Presente</span>
+								<span class="timeline-badge live">En producción</span>
+							</div>
+							<h3>Desarrollo Full Stack &amp; Arquitectura en Cloudflare</h3>
+							<div class="timeline-place">PubliGoo · Propuesta Matrícula UNSCH</div>
+							<p>
+								Despliegue real de PubliGoo en <code>publigo.jhoncode.online</code> con React, Hono y
+								D1; diseño de monolito modular en TypeScript/Workers validado con pruebas E2E
+								(Playwright) y pruebas de carga (k6).
+							</p>
+						</article>
 
-						<div class="about-pillars">
-							<div class="pillar-card">
-								<i class="fas fa-cubes" aria-hidden="true"></i>
-								<strong>Enfoque práctico</strong>
-								<span>Software pensado para operar en negocios y entornos reales.</span>
+						<article class="timeline-item glow-card">
+							<span class="timeline-dot" aria-hidden="true"></span>
+							<div class="timeline-top">
+								<span class="timeline-date">2024 — Presente</span>
+								<span class="timeline-badge">Investigación &amp; .NET</span>
 							</div>
-							<div class="pillar-card">
-								<i class="fas fa-users" aria-hidden="true"></i>
-								<strong>Trabajo en equipo</strong>
-								<span>Comunicación clara, adaptabilidad y compromiso con entregas.</span>
+							<h3>Sistemas Empresariales .NET e Investigación NLP</h3>
+							<div class="timeline-place">Proyectos Independientes &amp; UNSCH</div>
+							<p>
+								Implementación de software comercial POS (Cremoso en C#/MySQL), utilidades nativas
+								Windows (WPF/Win32) y evaluación experimental de modelos BERT multilingües en Python y
+								PyTorch.
+							</p>
+						</article>
+
+						<article class="timeline-item glow-card">
+							<span class="timeline-dot" aria-hidden="true"></span>
+							<div class="timeline-top">
+								<span class="timeline-date">2022 — Presente</span>
+								<span class="timeline-badge">Formación</span>
 							</div>
-							<div class="pillar-card">
-								<i class="fas fa-bolt" aria-hidden="true"></i>
-								<strong>Mejora continua</strong>
-								<span>Aprendizaje activo en arquitectura, full stack e IA.</span>
+							<h3>Ingeniería de Sistemas — UNSCH</h3>
+							<div class="timeline-place">Universidad Nacional de San Cristóbal de Huamanga</div>
+							<p>
+								Formación universitaria en ingeniería de software, arquitectura de sistemas, bases de
+								datos relacionales, redes e inteligencia artificial en Ayacucho.
+							</p>
+						</article>
+					</div>
+
+					<aside class="github-activity-col reveal" aria-label="Actividad en GitHub y Campus">
+						<div class="github-card glow-card">
+							<div class="github-card-head">
+								<div>
+									<span class="github-kicker">Actividad Open Source</span>
+									<h3>GitHub · @jhon-ever13</h3>
+								</div>
+								<a href="https://github.com/jhon-ever13" target="_blank" rel="noopener noreferrer"
+									class="btn btn-secondary btn-sm">
+									<span>Ver perfil</span>
+									<i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+								</a>
+							</div>
+
+							<div class="github-stats-row" id="githubStatsRow">
+								<div class="gh-stat">
+									<strong id="ghRepos">—</strong>
+									<span>Repositorios</span>
+								</div>
+								<div class="gh-stat">
+									<strong id="ghFollowers">—</strong>
+									<span>Seguidores</span>
+								</div>
+								<div class="gh-stat">
+									<strong>Cloudflare</strong>
+									<span>Deploy Edge</span>
+								</div>
+							</div>
+
+							<div class="github-chart-wrap">
+								<img src="https://ghchart.rshah.org/7c3aed/jhon-ever13"
+									alt="Gráfico de contribuciones de GitHub de jhon-ever13" class="github-chart-img"
+									loading="lazy" decoding="async">
+							</div>
+
+							<div id="githubReposList" class="github-repos-list">
+								<a href="https://github.com/jhon-ever13/portafolio-2" target="_blank"
+									rel="noopener noreferrer" class="gh-repo-item">
+									<div>
+										<strong>portafolio-2</strong>
+										<span>Portafolio profesional desplegado en Cloudflare Workers</span>
+									</div>
+									<span class="gh-repo-lang">HTML / CSS / JS</span>
+								</a>
 							</div>
 						</div>
 
@@ -885,196 +871,254 @@
 								<span>Ayacucho, Perú</span>
 							</figcaption>
 						</figure>
-					</div>
-
-					<div class="timeline reveal" aria-label="Línea de tiempo académica y profesional">
-						<article class="timeline-item">
-							<span class="timeline-dot active" aria-hidden="true"></span>
-							<div class="timeline-top">
-								<span class="timeline-date">Actualidad</span>
-								<span class="timeline-badge live">Disponible</span>
-							</div>
-							<h3>Búsqueda de Prácticas y Proyectos</h3>
-							<div class="timeline-place">Desarrollo Web · Sistemas .NET · Datos</div>
-							<p>
-								Abierto a integrarme a equipos de ingeniería o colaborar en proyectos freelance donde
-								pueda aportar soluciones técnicas y seguir creciendo profesionalmente.
-							</p>
-						</article>
-
-						<article class="timeline-item">
-							<span class="timeline-dot" aria-hidden="true"></span>
-							<div class="timeline-top">
-								<span class="timeline-date">2024 — Presente</span>
-								<span class="timeline-badge">Activo</span>
-							</div>
-							<h3>Desarrollo de Proyectos e Investigación Aplicada</h3>
-							<div class="timeline-place">Portafolio Independiente &amp; UNSCH</div>
-							<p>
-								Propuesta de arquitectura de alto nivel para mejorar la matrícula universitaria UNSCH,
-								investigación en NLP multilingüe con modelos BERT sobre síntomas depresivos, aplicación
-								de personalización de Windows en .NET, Cremoso POS (.NET + MySQL), WashFlow, modelo
-								predictivo de tráfico en Ayacucho y herramientas web en React/JavaScript.
-							</p>
-						</article>
-
-						<article class="timeline-item">
-							<span class="timeline-dot" aria-hidden="true"></span>
-							<div class="timeline-top">
-								<span class="timeline-date">2022 — Presente</span>
-								<span class="timeline-badge">En curso</span>
-							</div>
-							<h3>Ingeniería de Sistemas</h3>
-							<div class="timeline-place">Universidad Nacional de San Cristóbal de Huamanga (UNSCH)</div>
-							<p>
-								Formación universitaria en ingeniería de software, bases de datos relacionales,
-								estructuras de datos, sistemas de información e inteligencia artificial en Ayacucho.
-							</p>
-						</article>
-
-						<article class="timeline-item">
-							<span class="timeline-dot" aria-hidden="true"></span>
-							<div class="timeline-top">
-								<span class="timeline-date">2016 — 2020</span>
-								<span class="timeline-badge done">Completado</span>
-							</div>
-							<h3>Educación Secundaria</h3>
-							<div class="timeline-place">I.E. Valentín Paniagua Corazao — Chuschi, Cangallo</div>
-							<p>
-								Formación escolar completa en Puncupata, Chuschi, Ayacucho, etapa en la que inició mi
-								interés por la informática y la resolución de problemas con tecnología.
-							</p>
-						</article>
-					</div>
+					</aside>
 				</div>
 			</div>
 		</section>
 
 		<!-- ================================================================
-		     CONTACT & GUESTBOOK SECTION
+		     06. SERVICES SECTION — QUÉ PUEDES DESARROLLAR PARA UN CLIENTE
+		     ================================================================ -->
+		<section id="servicios" class="section">
+			<div class="container">
+				<div class="section-header reveal">
+					<span class="section-eyebrow">05 // Servicios</span>
+					<h2 class="section-title">Qué Puedo Desarrollar Para Ti</h2>
+					<p class="section-subtitle">
+						Desarrollo soluciones a medida listas para producción, enfocadas en rendimiento, mantenibilidad
+						y resultados concretos.
+					</p>
+				</div>
+
+				<div class="services-grid">
+					<article class="service-card glow-card reveal">
+						<span class="service-num" aria-hidden="true">01</span>
+						<div class="service-icon"><i class="fas fa-globe" aria-hidden="true"></i></div>
+						<h3 class="service-title">Aplicaciones Web &amp; APIs en Cloudflare</h3>
+						<p class="service-desc">
+							Plataformas rápidas con <strong>React</strong>, <strong>TypeScript</strong>,
+							<strong>Hono</strong> y <strong>Cloudflare Workers + D1</strong> con despliegue global.
+						</p>
+						<ul class="service-list">
+							<li>Interfaces responsive, accesibles y optimizadas</li>
+							<li>APIs rápidas en el edge con base de datos SQLite/D1</li>
+							<li>Pruebas automatizadas con Playwright y carga con k6</li>
+						</ul>
+					</article>
+
+					<article class="service-card glow-card reveal">
+						<span class="service-num" aria-hidden="true">02</span>
+						<div class="service-icon"><i class="fas fa-cash-register" aria-hidden="true"></i></div>
+						<h3 class="service-title">Sistemas de Gestión &amp; Windows (.NET)</h3>
+						<p class="service-desc">
+							Software de escritorio y control comercial en <strong>C# / .NET</strong>,
+							<strong>WPF</strong> y <strong>MySQL</strong> para operación diaria confiable.
+						</p>
+						<ul class="service-list">
+							<li>Punto de venta (POS), inventario y control de caja</li>
+							<li>Utilidades nativas para Windows con Fluent Design</li>
+							<li>Modelado relacional y reportes operativos claros</li>
+						</ul>
+					</article>
+
+					<article class="service-card glow-card reveal">
+						<span class="service-num" aria-hidden="true">03</span>
+						<div class="service-icon"><i class="fas fa-brain" aria-hidden="true"></i></div>
+						<h3 class="service-title">Prototipos de IA &amp; Análisis NLP</h3>
+						<p class="service-desc">
+							Experimentos y modelos predictivos con <strong>Python</strong>, <strong>PyTorch</strong>,
+							<strong>Transformers</strong> y <strong>Scikit-learn</strong>.
+						</p>
+						<ul class="service-list">
+							<li>Clasificación de texto y evaluación multilingüe (BERT)</li>
+							<li>Limpieza de datasets, métricas y validación reproducible</li>
+							<li>Visualización de resultados para toma de decisiones</li>
+						</ul>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================================================================
+		     07. CONTACT SECTION — CANALES PROFESIONALES + FORMULARIO PRIVADO
 		     ================================================================ -->
 		<section id="contacto" class="section">
 			<div class="container">
 				<div class="section-header reveal">
-					<span class="section-eyebrow">05 // Contacto &amp; Comunidad</span>
-					<h2 class="section-title">Conectemos</h2>
+					<span class="section-eyebrow">06 // Contacto Directo</span>
+					<h2 class="section-title">Hablemos de tu Proyecto o Vacante</h2>
 					<p class="section-subtitle">
-						¿Buscas un desarrollador comprometido o quieres intercambiar ideas sobre algún proyecto?
-						Contáctame directamente o deja una nota en el libro de visitas.
+						Canales profesionales directos y formulario privado para oportunidades laborales, prácticas o
+						consultas técnicas.
 					</p>
 				</div>
 
 				<div class="contact-grid">
-					<!-- Direct Contact Panel -->
-					<div class="contact-panel reveal">
-						<h3>¿Tienes un proyecto o una oportunidad laboral?</h3>
+					<!-- Priority Professional Channels -->
+					<div class="contact-panel glow-card reveal">
+						<h3>Canales Profesionales</h3>
 						<p>
-							Estoy disponible para prácticas preprofesionales, colaboraciones en desarrollo web o
-							sistemas a medida en .NET y bases de datos. Respondo con rapidez.
+							Respondo consultas sobre prácticas preprofesionales, desarrollo web en Cloudflare, sistemas
+							.NET y colaboraciones técnicas.
 						</p>
 
 						<div class="contact-links">
+							<a href="mailto:contacto@jhoncode.online" class="contact-card contact-card-priority">
+								<div class="contact-card-left">
+									<span class="contact-icon" aria-hidden="true">
+										<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+									</span>
+									<div>
+										<span class="contact-label">CORREO PROFESIONAL · PRIORIDAD</span>
+										<span class="contact-value">contacto@jhoncode.online</span>
+									</div>
+								</div>
+								<svg class="contact-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+							</a>
+
+							<a href="https://www.linkedin.com/in/jhon-espinoza-nunez/" target="_blank"
+								rel="noopener noreferrer" class="contact-card">
+								<div class="contact-card-left">
+									<span class="contact-icon" aria-hidden="true">
+										<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg>
+									</span>
+									<div>
+										<span class="contact-label">LINKEDIN</span>
+										<span class="contact-value">linkedin.com/in/jhon-espinoza-nunez</span>
+									</div>
+								</div>
+								<svg class="contact-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+							</a>
+
 							<a href="https://github.com/jhon-ever13" target="_blank" rel="noopener noreferrer"
 								class="contact-card">
 								<div class="contact-card-left">
-									<span class="contact-icon"><i class="fab fa-github" aria-hidden="true"></i></span>
+									<span class="contact-icon" aria-hidden="true">
+										<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg>
+									</span>
 									<div>
 										<span class="contact-label">GITHUB</span>
 										<span class="contact-value">github.com/jhon-ever13</span>
 									</div>
 								</div>
-								<i class="fas fa-arrow-up-right-from-square contact-arrow" aria-hidden="true"></i>
+								<svg class="contact-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
 							</a>
 
-							<a href="https://web.facebook.com/yosoyjhon27" target="_blank" rel="noopener noreferrer"
-								class="contact-card">
+							<a href="https://wa.me/51999999999?text=Hola%20Jhon%2C%20vi%20tu%20portafolio%20en%20jhoncode.online%20y%20me%20gustar%C3%ADa%20conversar."
+								target="_blank" rel="noopener noreferrer" class="contact-card" id="whatsappContactLink">
 								<div class="contact-card-left">
-									<span class="contact-icon"><i class="fab fa-facebook-f"
-											aria-hidden="true"></i></span>
+									<span class="contact-icon" aria-hidden="true">
+										<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+									</span>
 									<div>
-										<span class="contact-label">FACEBOOK / MENSAJE DIRECTO</span>
-										<span class="contact-value">@yosoyjhon27</span>
+										<span class="contact-label">WHATSAPP DIRECTO</span>
+										<span class="contact-value">Mensaje rápido por WhatsApp</span>
 									</div>
 								</div>
-								<i class="fas fa-arrow-up-right-from-square contact-arrow" aria-hidden="true"></i>
+								<svg class="contact-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
 							</a>
 
-							<div class="contact-card">
-								<div class="contact-card-left">
-									<span class="contact-icon"><i class="fas fa-location-dot"
-											aria-hidden="true"></i></span>
-									<div>
-										<span class="contact-label">UBICACIÓN</span>
-										<span class="contact-value">Ayacucho, Perú · Remoto / Presencial</span>
-									</div>
-								</div>
+							<div class="contact-utility-row">
+								<button id="copyEmailBtn" class="btn btn-secondary btn-sm" type="button">
+									<i class="fas fa-copy" aria-hidden="true"></i>
+									<span>Copiar correo</span>
+								</button>
+								<button id="copyPortfolioLink" class="btn btn-secondary btn-sm" type="button">
+									<i class="fas fa-link" aria-hidden="true"></i>
+									<span>Copiar URL</span>
+								</button>
 							</div>
-
-							<div class="contact-card">
-								<div class="contact-card-left">
-									<span class="contact-icon"><i class="fas fa-circle-check"
-											aria-hidden="true"></i></span>
-									<div>
-										<span class="contact-label">DISPONIBILIDAD</span>
-										<span class="contact-value">Abierto a prácticas y proyectos</span>
-									</div>
-								</div>
-							</div>
-
-							<button id="copyPortfolioLink" class="contact-card contact-card-btn" type="button"
-								aria-label="Copiar enlace del portafolio al portapapeles">
-								<div class="contact-card-left">
-									<span class="contact-icon"><i class="fas fa-link" aria-hidden="true"></i></span>
-									<div>
-										<span class="contact-label">COMPARTIR PORTAFOLIO</span>
-										<span class="contact-value">Copiar enlace del portafolio</span>
-									</div>
-								</div>
-								<i class="fas fa-copy contact-arrow" aria-hidden="true"></i>
-							</button>
 						</div>
 					</div>
 
-					<!-- Real-Time Firebase Guestbook -->
-					<div class="guestbook-panel reveal">
+					<!-- Private Professional Inquiry Form (Separated from Guestbook) -->
+					<div class="guestbook-panel glow-card reveal">
 						<div class="guestbook-head">
 							<div>
-								<h3>Libro de Visitas</h3>
-								<p>Deja un mensaje o comentario público en tiempo real.</p>
-							</div>
-							<div class="comments-counter" aria-live="polite">
-								<i class="fas fa-comments" aria-hidden="true"></i>
-								<strong id="commentsCount">0</strong>
-								<span>mensajes</span>
+								<span class="private-badge"><i class="fas fa-lock" aria-hidden="true"></i> Consulta privada</span>
+								<h3>Enviar Mensaje Directo</h3>
+								<p>Tu consulta no se publica en la web: se envía de forma privada a mi correo.</p>
 							</div>
 						</div>
 
-						<form id="commentForm" class="comment-form">
-							<div class="form-field">
-								<label for="commentName">Tu nombre</label>
-								<input type="text" id="commentName" name="name" placeholder="Ej. Carlos Mendoza"
-									maxlength="60" required>
+						<form id="contactForm" class="comment-form">
+							<div class="form-row-2">
+								<div class="form-field">
+									<label for="contactName">Tu nombre</label>
+									<input type="text" id="contactName" name="name" placeholder="Ej. Ana Torres"
+										maxlength="80" required>
+								</div>
+								<div class="form-field">
+									<label for="contactEmail">Tu correo</label>
+									<input type="email" id="contactEmail" name="email"
+										placeholder="ejemplo@empresa.com" maxlength="100" required>
+								</div>
 							</div>
 							<div class="form-field">
-								<label for="commentText">Mensaje</label>
-								<textarea id="commentText" name="comment"
-									placeholder="Escribe un saludo, consulta o comentario sobre el portafolio..."
-									maxlength="500" required></textarea>
+								<label for="contactSubject">Asunto</label>
+								<input type="text" id="contactSubject" name="subject"
+									placeholder="Ej. Prácticas preprofesionales / Consulta sobre PubliGoo"
+									maxlength="120" required>
+							</div>
+							<div class="form-field">
+								<label for="contactMessage">Mensaje</label>
+								<textarea id="contactMessage" name="message"
+									placeholder="Cuéntame brevemente sobre el proyecto, equipo o vacante..."
+									maxlength="1000" required></textarea>
+							</div>
+							<div class="form-actions">
+								<span id="contactFormStatus" class="form-status" role="status"
+									aria-live="polite"></span>
+								<button type="submit" class="btn btn-primary submit-btn" id="contactSubmitBtn">
+									<span>Enviar consulta privada</span>
+									<i class="fas fa-paper-plane" aria-hidden="true"></i>
+								</button>
+							</div>
+						</form>
+					</div>
+				</div>
+
+				<!-- Optional Collapsible Public Guestbook (Completely Separated from Private Inquiries) -->
+				<details class="guestbook-optional reveal" id="guestbookSection">
+					<summary class="guestbook-optional-summary">
+						<div class="guestbook-summary-left">
+							<i class="fas fa-comments" aria-hidden="true"></i>
+							<span>Libro de visitas público (opcional)</span>
+							<span class="comments-counter-inline">
+								<strong id="commentsCount">0</strong> mensajes
+							</span>
+						</div>
+						<span class="guestbook-summary-hint">Abrir comentarios de visitantes</span>
+					</summary>
+
+					<div class="guestbook-optional-body">
+						<form id="commentForm" class="comment-form comment-form-compact">
+							<div class="form-row-2">
+								<div class="form-field">
+									<label for="commentName">Nombre</label>
+									<input type="text" id="commentName" name="name" placeholder="Tu nombre"
+										maxlength="60" required>
+								</div>
+								<div class="form-field">
+									<label for="commentText">Comentario público</label>
+									<input type="text" id="commentText" name="comment"
+										placeholder="Deja un saludo o comentario público..." maxlength="300" required>
+								</div>
 							</div>
 							<div class="form-actions">
 								<span id="formStatus" class="form-status" role="status" aria-live="polite"></span>
-								<button type="submit" class="btn btn-primary submit-btn">
-									<span>Enviar mensaje</span>
+								<button type="submit" class="btn btn-secondary btn-sm submit-btn">
+									<span>Publicar comentario</span>
 									<i class="fas fa-paper-plane" aria-hidden="true"></i>
 								</button>
 							</div>
 						</form>
 
 						<div id="commentList" class="comments-list" aria-live="polite">
-							<div class="comments-empty">Cargando mensajes...</div>
+							<div class="comments-empty">Cargando comentarios...</div>
 						</div>
 					</div>
-				</div>
+				</details>
 			</div>
 		</section>
 	</main>
@@ -1088,17 +1132,18 @@
 				<div class="footer-brand">
 					<a href="#inicio" class="brand">
 						<img src="img/logo2.png" alt="Logo SoyJhon" class="brand-logo" width="32" height="32">
-						<span>SoyJhon<span class="brand-dot">.</span></span>
+						<span>Jhon<span class="brand-dot">.dev</span></span>
 					</a>
-					<p class="footer-tagline">Da vida a las ideas con código — Ayacucho, Perú.</p>
+					<p class="footer-tagline">Full Stack · .NET · Cloudflare · Ayacucho, Perú.</p>
 				</div>
 
 				<nav class="footer-nav" aria-label="Navegación del pie de página">
 					<a href="#inicio">Inicio</a>
-					<a href="#servicios">Servicios</a>
 					<a href="#proyectos">Proyectos</a>
-					<a href="#stack">Stack</a>
 					<a href="#sobre-mi">Sobre mí</a>
+					<a href="#stack">Stack</a>
+					<a href="#trayectoria">Trayectoria</a>
+					<a href="#servicios">Servicios</a>
 					<a href="#contacto">Contacto</a>
 				</nav>
 
@@ -1109,10 +1154,18 @@
 							<path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path>
 						</svg>
 					</a>
-					<a href="https://web.facebook.com/yosoyjhon27" target="_blank" rel="noopener noreferrer"
-						class="icon-btn" aria-label="Facebook" title="Facebook">
+					<a href="https://www.linkedin.com/in/jhon-espinoza-nunez/" target="_blank" rel="noopener noreferrer"
+						class="icon-btn" aria-label="LinkedIn" title="LinkedIn">
 						<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-							<path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"></path>
+							<path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path>
+						</svg>
+					</a>
+					<a href="mailto:contacto@jhoncode.online" class="icon-btn" aria-label="Correo profesional"
+						title="contacto@jhoncode.online">
+						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+							stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<rect x="2" y="4" width="20" height="16" rx="2"></rect>
+							<path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
 						</svg>
 					</a>
 				</div>
@@ -1120,7 +1173,7 @@
 
 			<div class="footer-bottom">
 				<p>© <span id="year"></span> Jhon Ever Espinoza Nuñez. Todos los derechos reservados.</p>
-				<p>Ingeniería de Sistemas · UNSCH</p>
+				<p>contacto@jhoncode.online · jhoncode.online</p>
 			</div>
 		</div>
 	</footer>
@@ -1135,7 +1188,7 @@
 	</button>
 
 	<!-- ================================================================
-	     PROJECT DETAIL MODAL
+	     PROJECT DETAIL MODAL (WITH GALLERY, TRANSPARENCY NOTE & LINKS)
 	     ================================================================ -->
 	<div id="projectModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle"
 		aria-hidden="true">
@@ -1149,8 +1202,13 @@
 			</button>
 
 			<div class="modal-preview">
-				<img id="modalImg" src="" alt="Vista previa del proyecto">
+				<img id="modalImg" src="img/proyecto_publigoo.jpg" alt="Vista previa del proyecto">
 			</div>
+			<div class="modal-caption-bar">
+				<span id="modalCaptionBadge" class="modal-caption-badge"></span>
+			</div>
+
+			<div id="modalGallery" class="modal-gallery" aria-label="Galería de vistas del proyecto"></div>
 
 			<div class="modal-body">
 				<div class="modal-meta-row">
@@ -1163,23 +1221,26 @@
 				<p class="modal-desc" id="modalDesc"></p>
 
 				<div class="modal-highlights">
-					<h4><i class="fas fa-layer-group" aria-hidden="true"></i> Aspectos clave e implementación</h4>
+					<h4><i class="fas fa-layer-group" aria-hidden="true"></i> Decisiones técnicas e implementación</h4>
 					<ul class="modal-features" id="modalFeatures"></ul>
 				</div>
 
 				<div class="modal-footer">
-					<button class="btn btn-secondary btn-sm" id="modalCloseAction" type="button">Cerrar</button>
-					<button class="btn btn-primary btn-sm" id="modalContactAction" type="button">
-						<span>Consultar sobre este proyecto</span>
-						<i class="fas fa-arrow-right" aria-hidden="true"></i>
-					</button>
+					<div id="modalExternalLinks" class="modal-external-links"></div>
+					<div class="modal-footer-right">
+						<button class="btn btn-secondary btn-sm" id="modalCloseAction" type="button">Cerrar</button>
+						<button class="btn btn-primary btn-sm" id="modalContactAction" type="button">
+							<span>Consultar en privado</span>
+							<i class="fas fa-arrow-right" aria-hidden="true"></i>
+						</button>
+					</div>
 				</div>
 			</div>
 		</div>
 	</div>
 
 	<!-- ================================================================
-	     EXECUTIVE PRINTABLE CV MODAL
+	     EXECUTIVE ONE-PAGE PRINTABLE CV MODAL (CONCISE & ATS-READY)
 	     ================================================================ -->
 	<div id="cvModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="cvTitle"
 		aria-hidden="true">
@@ -1187,8 +1248,8 @@
 			<div class="cv-actions-bar">
 				<div class="cv-actions-group">
 					<button id="printCvBtn" class="btn btn-primary btn-sm" type="button">
-						<i class="fas fa-print" aria-hidden="true"></i>
-						<span>Imprimir / Guardar PDF</span>
+						<i class="fas fa-download" aria-hidden="true"></i>
+						<span>Guardar como PDF</span>
 					</button>
 					<button id="cvCloseAction" class="btn btn-secondary btn-sm" type="button">Cerrar</button>
 				</div>
@@ -1205,176 +1266,93 @@
 				<header class="cv-header">
 					<div>
 						<h2 id="cvTitle">Jhon Ever Espinoza Nuñez</h2>
-						<p class="cv-role">Desarrollador de Software · Estudiante de Ingeniería de Sistemas (UNSCH)</p>
+						<p class="cv-role">Desarrollador Full Stack &amp; .NET · Ingeniería de Sistemas (UNSCH)</p>
 					</div>
 					<div class="cv-contact-meta">
-						<span><i class="fas fa-location-dot" aria-hidden="true"></i> Ayacucho, Perú (Remoto / Presencial)</span>
+						<span><i class="fas fa-location-dot" aria-hidden="true"></i> Ayacucho, Perú</span>
+						<a href="mailto:contacto@jhoncode.online">
+							<i class="fas fa-envelope" aria-hidden="true"></i> contacto@jhoncode.online
+						</a>
 						<a href="https://github.com/jhon-ever13" target="_blank" rel="noopener noreferrer">
 							<i class="fab fa-github" aria-hidden="true"></i> github.com/jhon-ever13
 						</a>
-						<a href="https://web.facebook.com/yosoyjhon27" target="_blank" rel="noopener noreferrer">
-							<i class="fab fa-facebook-f" aria-hidden="true"></i> facebook.com/yosoyjhon27
+						<a href="https://www.linkedin.com/in/jhon-espinoza-nunez/" target="_blank"
+							rel="noopener noreferrer">
+							<i class="fab fa-linkedin-in" aria-hidden="true"></i> LinkedIn
 						</a>
 					</div>
 				</header>
 
 				<section class="cv-section">
-					<h3>Perfil Profesional</h3>
+					<h3>Resumen</h3>
 					<p>
-						Estudiante de Ingeniería de Sistemas en la Universidad Nacional de San Cristóbal de Huamanga
-						(UNSCH) enfocado en ingeniería y arquitectura de software aplicada. Experiencia diseñando
-						arquitecturas de alta concurrencia, desarrollando sistemas empresariales y utilidades nativas de
-						Windows en <strong>.NET / C# y MySQL</strong>, aplicaciones web <strong>Full Stack</strong> con
-						React, JavaScript y Firebase, e investigación aplicada en <strong>Deep Learning y NLP
-						multilingüe (BERT)</strong> con Python. Destaco por la rápida adaptación técnica, disciplina en
-						arquitectura limpia y compromiso con entregas.
+						Estudiante de Ingeniería de Sistemas (UNSCH) enfocado en desarrollo <strong>Full Stack</strong>
+						(React, TypeScript, Hono, Cloudflare Workers/D1), aplicaciones de escritorio <strong>C# / .NET
+						y MySQL</strong>, y prototipos de <strong>NLP con Python y Transformers</strong>. Orientado a
+						soluciones prácticas, pruebas automatizadas y entregas verificables.
 					</p>
 				</section>
 
 				<section class="cv-section">
-					<h3>Proyectos e Investigaciones Destacadas</h3>
-
-					<div class="cv-entry">
-						<div class="cv-entry-head">
-							<h4>Propuesta de Mejora de Matrícula UNSCH — Arquitectura de Alto Nivel</h4>
-							<span>Arquitectura · Redis / SQL · 2025</span>
+					<h3>Proyectos Principales</h3>
+					<div class="cv-grid-2">
+						<div class="cv-entry">
+							<div class="cv-entry-head">
+								<h4>PubliGoo (En producción)</h4>
+								<span>React · Hono · D1</span>
+							</div>
+							<p>Plataforma web desplegada en publigo.jhoncode.online sobre Cloudflare Workers y SQLite D1.</p>
 						</div>
-						<p>
-							Propuesta de rediseño arquitectónico de alto nivel para la matrícula universitaria UNSCH
-							con balanceo de carga L7, colas virtuales (backpressure), microservicios desacoplados, caché
-							distribuido en Redis y clúster SQL de alta disponibilidad para operación sin caídas.
-						</p>
-					</div>
 
-					<div class="cv-entry">
-						<div class="cv-entry-head">
-							<h4>Investigación: Análisis Multilingüe Predictivo de Síntomas Depresivos con BERT</h4>
-							<span>Python · BERT / NLP · 2025</span>
+						<div class="cv-entry">
+							<div class="cv-entry-head">
+								<h4>Matrícula UNSCH (Arquitectura)</h4>
+								<span>Cloudflare · TS · k6</span>
+							</div>
+							<p>Monolito modular en Cloudflare Workers con control de vacantes, pruebas Playwright y k6.</p>
 						</div>
-						<p>
-							Investigación aplicada sobre la capacidad predictiva multilingüe y transferencia
-							cross-lingual de arquitecturas BERT (mBERT, XLM-RoBERTa y BETO) para detectar indicadores
-							lingüísticos de síntomas depresivos evaluados con F1-Score, ROC-AUC y pesos de atención.
-						</p>
-					</div>
 
-					<div class="cv-entry">
-						<div class="cv-entry-head">
-							<h4>Personalización de Windows con .NET</h4>
-							<span>.NET · C# · WPF / Win32 · 2025</span>
+						<div class="cv-entry">
+							<div class="cv-entry-head">
+								<h4>Cremoso POS</h4>
+								<span>C# · .NET · MySQL</span>
+							</div>
+							<p>Punto de venta, inventario de insumos y reportes de ventas diarias para cafetería.</p>
 						</div>
-						<p>
-							Aplicación nativa para Windows desarrollada en .NET y C# que personaliza temas, efectos
-							Acrylic/Mica en barra de tareas vía DWM/Win32, widgets flotantes de monitoreo de recursos y
-							perfiles visuales con mínimo consumo de memoria.
-						</p>
-					</div>
 
-					<div class="cv-entry">
-						<div class="cv-entry-head">
-							<h4>Cremoso — Sistema POS y Gestión Comercial para Cafetería</h4>
-							<span>.NET · C# · MySQL · 2025</span>
+						<div class="cv-entry">
+							<div class="cv-entry-head">
+								<h4>Investigación NLP Multilingüe</h4>
+								<span>Python · BERT · PyTorch</span>
+							</div>
+							<p>Evaluación comparativa de mBERT, XLM-RoBERTa y BETO en indicadores de depresión por idioma.</p>
 						</div>
-						<p>
-							Sistema de punto de venta e inventario para cafetería con registro ágil de pedidos en
-							mostrador, cálculo automático de cobros, control de stock de insumos y tablero de ventas
-							diarias con base de datos relacional MySQL.
-						</p>
-					</div>
-
-					<div class="cv-entry">
-						<div class="cv-entry-head">
-							<h4>Modelo de IA para Predicción de Tráfico Urbano en Ayacucho</h4>
-							<span>Python · Machine Learning · 2025</span>
-						</div>
-						<p>
-							Investigación aplicada de aprendizaje automático y análisis espaciotemporal para anticipar
-							picos de congestión vehicular en vías críticas de Ayacucho mediante mapas de calor,
-							estimación de demoras y visualización analítica.
-						</p>
-					</div>
-
-					<div class="cv-entry">
-						<div class="cv-entry-head">
-							<h4>WashFlow — Sistema Administrativo para Lavandería</h4>
-							<span>Full Stack · SQL · En curso</span>
-						</div>
-						<p>
-							Plataforma operativa para trazabilidad de prendas por etapas (recepción, lavado, secado,
-							planchado y entrega), directorio de clientes, emisión de tickets y control de pagos.
-						</p>
-					</div>
-
-					<div class="cv-entry">
-						<div class="cv-entry-head">
-							<h4>JhoNote — Dashboard Interactivo de Gestión de Notas</h4>
-							<span>React · JavaScript · UI/UX · 2026</span>
-						</div>
-						<p>
-							Aplicación web de productividad personal con métricas de avance en tiempo real, calendario
-							mensual de vencimientos, notas fijadas por prioridad y acciones rápidas.
-						</p>
-					</div>
-
-					<div class="cv-entry">
-						<div class="cv-entry-head">
-							<h4>Tab Audio Recorder MP3 — Extensión para Google Chrome</h4>
-							<span>JavaScript · Chrome API · Audio · 2025</span>
-						</div>
-						<p>
-							Extensión ligera de navegador que captura audio directo desde la pestaña activa con
-							temporizador en vivo y exportación directa a MP3 sin software externo.
-						</p>
 					</div>
 				</section>
 
 				<section class="cv-section">
-					<h3>Formación Académica</h3>
+					<h3>Formación y Stack</h3>
 					<div class="cv-grid-2">
 						<div class="cv-entry">
 							<div class="cv-entry-head">
-								<h4>Ingeniería de Sistemas</h4>
+								<h4>Ingeniería de Sistemas — UNSCH</h4>
 								<span>2022 – Presente</span>
 							</div>
-							<p>Universidad Nacional de San Cristóbal de Huamanga (UNSCH) — Ayacucho, Perú. Enfoque en ingeniería de software, bases de datos relacionales e inteligencia artificial.</p>
+							<p>Universidad Nacional de San Cristóbal de Huamanga, Ayacucho. Enfoque en ingeniería de
+								software, bases de datos e inteligencia artificial.</p>
 						</div>
 
 						<div class="cv-entry">
-							<div class="cv-entry-head">
-								<h4>Educación Secundaria Completa</h4>
-								<span>2016 – 2020</span>
-							</div>
-							<p>I.E. Valentín Paniagua Corazao — Puncupata, Chuschi, Cangallo, Ayacucho.</p>
-						</div>
-					</div>
-				</section>
-
-				<section class="cv-section">
-					<h3>Stack Tecnológico</h3>
-					<div class="cv-grid-2">
-						<div class="cv-entry">
-							<h4>Lenguajes &amp; Frameworks</h4>
+							<h4>Stack Técnico</h4>
 							<div class="cv-pill-row">
-								<span>C# / .NET</span>
-								<span>WPF / Win32</span>
-								<span>JavaScript</span>
-								<span>React</span>
-								<span>Node.js</span>
-								<span>Python</span>
-								<span>HTML5 / CSS3</span>
-								<span>Chrome APIs</span>
-							</div>
-						</div>
-
-						<div class="cv-entry">
-							<h4>Arquitectura, IA &amp; Datos</h4>
-							<div class="cv-pill-row">
-								<span>Arquitectura de Software</span>
-								<span>MySQL / Modelado SQL</span>
-								<span>BERT / NLP Multilingüe</span>
-								<span>Deep Learning / ML</span>
-								<span>Firebase Firestore</span>
-								<span>Git &amp; GitHub</span>
+								<span>React / TypeScript</span>
+								<span>C# / .NET / WPF</span>
+								<span>Hono / Node.js</span>
+								<span>Cloudflare / D1 / R2</span>
+								<span>MySQL / SQLite</span>
+								<span>Python / PyTorch</span>
+								<span>Playwright / k6</span>
+								<span>Git / GitHub Actions</span>
 							</div>
 						</div>
 					</div>
@@ -1386,42 +1364,16 @@
 	<!-- Toast Notifications Container -->
 	<div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
-	<!-- Firebase Real-Time Guestbook (XSS-Safe DOM Rendering) -->
+	<!-- Optional Firebase Public Guestbook (Graceful Fallback + Local Storage Backup) -->
 	<script type="module">
-		import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-		import {
-			getFirestore,
-			collection,
-			addDoc,
-			query,
-			orderBy,
-			onSnapshot,
-			serverTimestamp
-		} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
-
-		const firebaseConfig = {
-			apiKey: "AIzaSyAFbSM5_i41moGHnOq3CfCv4cbdj5oJHo4",
-			authDomain: "soyjhon-portfolio.firebaseapp.com",
-			projectId: "soyjhon-portfolio",
-			storageBucket: "soyjhon-portfolio.firebasestorage.app",
-			messagingSenderId: "109160482083",
-			appId: "1:109160482083:web:82792fa55f51a4838df896",
-			measurementId: "G-ZVKZ535DHF"
-		};
-
-		const app = initializeApp(firebaseConfig);
-		const db = getFirestore(app);
-
 		const commentForm = document.getElementById('commentForm');
 		const commentList = document.getElementById('commentList');
 		const commentsCount = document.getElementById('commentsCount');
 		const formStatus = document.getElementById('formStatus');
+		const LOCAL_KEY = 'soyjhon_guestbook_local_v1';
 
 		function getAvatarColor(name) {
-			const palette = [
-				'#6366f1', '#7c3aed', '#0891b2', '#059669',
-				'#4f46e5', '#9333ea', '#0284c7', '#2563eb'
-			];
+			const palette = ['#6366f1', '#7c3aed', '#0891b2', '#059669', '#4f46e5', '#9333ea'];
 			let hash = 0;
 			for (let i = 0; i < name.length; i++) {
 				hash = name.charCodeAt(i) + ((hash << 5) - hash);
@@ -1437,14 +1389,13 @@
 		}
 
 		function formatDate(timestamp) {
-			if (!timestamp || typeof timestamp.toDate !== 'function') return 'Ahora';
-			const date = timestamp.toDate();
+			if (!timestamp) return 'Reciente';
+			const date = typeof timestamp.toDate === 'function' ? timestamp.toDate() : new Date(timestamp);
+			if (Number.isNaN(date.getTime())) return 'Reciente';
 			return date.toLocaleDateString('es-ES', {
 				day: 'numeric',
 				month: 'short',
-				year: 'numeric',
-				hour: '2-digit',
-				minute: '2-digit'
+				year: 'numeric'
 			});
 		}
 
@@ -1454,7 +1405,6 @@
 
 			const item = document.createElement('article');
 			item.className = 'comment-item';
-			item.dataset.id = comment.id;
 
 			const monogram = document.createElement('div');
 			monogram.className = 'comment-monogram';
@@ -1485,86 +1435,140 @@
 
 			body.appendChild(meta);
 			body.appendChild(text);
-
 			item.appendChild(monogram);
 			item.appendChild(body);
 			return item;
 		}
 
-		commentForm.addEventListener('submit', async (e) => {
-			e.preventDefault();
+		function renderComments(items) {
+			if (!commentList || !commentsCount) return;
+			commentList.textContent = '';
+			items.forEach((c) => commentList.appendChild(buildCommentNode(c)));
+			commentsCount.textContent = String(items.length);
 
-			const nameInput = document.getElementById('commentName');
-			const textInput = document.getElementById('commentText');
-			const submitBtn = commentForm.querySelector('.submit-btn');
-
-			const name = nameInput.value.trim();
-			const message = textInput.value.trim();
-			if (!name || !message) return;
-
-			submitBtn.disabled = true;
-			submitBtn.innerHTML = '<span>Enviando...</span><i class="fas fa-spinner fa-spin" aria-hidden="true"></i>';
-			formStatus.className = 'form-status';
-			formStatus.textContent = '';
-
-			try {
-				await addDoc(collection(db, 'comments'), {
-					name,
-					message,
-					createdAt: serverTimestamp()
-				});
-
-				nameInput.value = '';
-				textInput.value = '';
-				formStatus.className = 'form-status success';
-				formStatus.textContent = 'Mensaje publicado correctamente.';
-				window.showToast?.('Mensaje publicado en el libro de visitas', 'success');
-
-				submitBtn.innerHTML = '<span>Enviado</span><i class="fas fa-check" aria-hidden="true"></i>';
-				setTimeout(() => {
-					submitBtn.innerHTML = '<span>Enviar mensaje</span><i class="fas fa-paper-plane" aria-hidden="true"></i>';
-					submitBtn.disabled = false;
-				}, 1800);
-			} catch (error) {
-				console.error('Error al publicar comentario:', error);
-				formStatus.className = 'form-status error';
-				formStatus.textContent = 'No se pudo enviar. Intenta nuevamente.';
-				window.showToast?.('No se pudo publicar el mensaje. Intenta nuevamente.', 'error');
-				submitBtn.innerHTML = '<span>Enviar mensaje</span><i class="fas fa-paper-plane" aria-hidden="true"></i>';
-				submitBtn.disabled = false;
-			}
-		});
-
-		const commentsQuery = query(collection(db, 'comments'), orderBy('createdAt', 'desc'));
-		onSnapshot(
-			commentsQuery,
-			(snapshot) => {
-				commentList.textContent = '';
-				let count = 0;
-
-				snapshot.forEach((doc) => {
-					commentList.appendChild(buildCommentNode({ id: doc.id, ...doc.data() }));
-					count++;
-				});
-
-				commentsCount.textContent = String(count);
-
-				if (count === 0) {
-					const empty = document.createElement('div');
-					empty.className = 'comments-empty';
-					empty.textContent = 'Sé el primero en dejar un mensaje en el libro de visitas.';
-					commentList.appendChild(empty);
-				}
-			},
-			(error) => {
-				console.error('Error al cargar comentarios:', error);
-				commentList.textContent = '';
+			if (items.length === 0) {
 				const empty = document.createElement('div');
 				empty.className = 'comments-empty';
-				empty.textContent = 'Los mensajes en tiempo real estarán disponibles al conectar con Firebase.';
+				empty.textContent = 'Aún no hay comentarios públicos. ¡Deja el primer saludo!';
 				commentList.appendChild(empty);
 			}
-		);
+		}
+
+		function readLocalComments() {
+			try {
+				const raw = localStorage.getItem(LOCAL_KEY);
+				return raw ? JSON.parse(raw) : [];
+			} catch {
+				return [];
+			}
+		}
+
+		function saveLocalComment(entry) {
+			const list = [entry, ...readLocalComments()].slice(0, 25);
+			try {
+				localStorage.setItem(LOCAL_KEY, JSON.stringify(list));
+			} catch {
+				// ignore storage quota
+			}
+			return list;
+		}
+
+		let firestoreApi = null;
+
+		async function initFirebaseGuestbook() {
+			try {
+				const [{ initializeApp }, firestore] = await Promise.all([
+					import("https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js"),
+					import("https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js")
+				]);
+
+				const firebaseConfig = {
+					apiKey: "AIzaSyAFbSM5_i41moGHnOq3CfCv4cbdj5oJHo4",
+					authDomain: "soyjhon-portfolio.firebaseapp.com",
+					projectId: "soyjhon-portfolio",
+					storageBucket: "soyjhon-portfolio.firebasestorage.app",
+					messagingSenderId: "109160482083",
+					appId: "1:109160482083:web:82792fa55f51a4838df896",
+					measurementId: "G-ZVKZ535DHF"
+				};
+
+				const app = initializeApp(firebaseConfig);
+				const db = firestore.getFirestore(app);
+				firestoreApi = { db, ...firestore };
+
+				const q = firestore.query(
+					firestore.collection(db, 'comments'),
+					firestore.orderBy('createdAt', 'desc')
+				);
+
+				firestore.onSnapshot(
+					q,
+					(snapshot) => {
+						const items = [];
+						snapshot.forEach((doc) => items.push({ id: doc.id, ...doc.data() }));
+						renderComments(items);
+					},
+					() => {
+						// Graceful fallback if Firestore rules/network block public read
+						firestoreApi = null;
+						renderComments(readLocalComments());
+					}
+				);
+			} catch {
+				firestoreApi = null;
+				renderComments(readLocalComments());
+			}
+		}
+
+		if (commentForm) {
+			commentForm.addEventListener('submit', async (e) => {
+				e.preventDefault();
+				const nameInput = document.getElementById('commentName');
+				const textInput = document.getElementById('commentText');
+				const submitBtn = commentForm.querySelector('.submit-btn');
+
+				const name = nameInput?.value.trim() || '';
+				const message = textInput?.value.trim() || '';
+				if (!name || !message) return;
+
+				if (submitBtn) submitBtn.disabled = true;
+
+				try {
+					if (firestoreApi) {
+						await firestoreApi.addDoc(firestoreApi.collection(firestoreApi.db, 'comments'), {
+							name,
+							message,
+							createdAt: firestoreApi.serverTimestamp()
+						});
+					} else {
+						const updated = saveLocalComment({ name, message, createdAt: new Date().toISOString() });
+						renderComments(updated);
+					}
+
+					nameInput.value = '';
+					textInput.value = '';
+					if (formStatus) {
+						formStatus.className = 'form-status success';
+						formStatus.textContent = 'Comentario publicado.';
+					}
+					window.showToast?.('Gracias por dejar tu comentario', 'success');
+				} catch {
+					const updated = saveLocalComment({ name, message, createdAt: new Date().toISOString() });
+					renderComments(updated);
+					nameInput.value = '';
+					textInput.value = '';
+					if (formStatus) {
+						formStatus.className = 'form-status success';
+						formStatus.textContent = 'Comentario guardado localmente.';
+					}
+					window.showToast?.('Comentario guardado en esta sesión', 'info');
+				} finally {
+					if (submitBtn) submitBtn.disabled = false;
+				}
+			});
+		}
+
+		initFirebaseGuestbook();
 	</script>
 
 	<script src="script.js"></script>
