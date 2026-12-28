@@ -118,6 +118,7 @@
 		initGitHubActivity();
 		initContactForm();
 		initCopyActions();
+		initCornerBuddy();
 	});
 
 	/* ----------------------------------------------------------------------
@@ -1159,5 +1160,525 @@
 				);
 			});
 		}
+	}
+
+	/* ----------------------------------------------------------------------
+	   15. Interactive Flame-Buddy Companion (Follows Cursor + Elastic Drag)
+	   ---------------------------------------------------------------------- */
+	function initCornerBuddy() {
+		const canvas = document.getElementById('buddyCanvas');
+		if (!canvas) return;
+		const c = canvas.getContext('2d');
+		if (!c) return;
+
+		const W = 240;
+		const H = 270;
+		const dpr = Math.min(window.devicePixelRatio || 2, 2);
+		canvas.width = W * dpr;
+		canvas.height = H * dpr;
+		c.scale(dpr, dpr);
+
+		const prefersReduced = matchesMedia('(prefers-reduced-motion: reduce)');
+		const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+
+		let mx = 0;
+		let my = 0;
+		let lookX = 0;
+		let lookY = 0;
+		let dx = 0;
+		let dy = 0;
+		let vx = 0;
+		let vy = 0;
+
+		let grab = false;
+		let gx = 0;
+		let gy = 0;
+		let tx = 0;
+		let ty = 0;
+		let expression = 0; // 0: feliz, 1: sorpresa, 2: enojado, 3: tierno/triste, 4: risa
+		let moved = 0;
+		let startX = 0;
+		let startY = 0;
+		let activePointer = null;
+		let headX = 120;
+		let headY = 148;
+		let hoverBoost = 0;
+		let isHovered = false;
+
+		function toCanvasPos(e) {
+			const r = canvas.getBoundingClientRect();
+			return [
+				((e.clientX - r.left) * W) / (r.width || 1),
+				((e.clientY - r.top) * H) / (r.height || 1)
+			];
+		}
+
+		// Eyes track pointer smoothly across the entire page
+		window.addEventListener(
+			'pointermove',
+			(e) => {
+				const r = canvas.getBoundingClientRect();
+				const centerX = r.left + r.width * 0.5;
+				const centerY = r.top + r.height * 0.54;
+				const relX = e.clientX - centerX;
+				const relY = e.clientY - centerY;
+				const dist = Math.hypot(relX, relY);
+
+				// Responsive eye-gaze range (works nicely from far across viewport AND close up)
+				const norm = Math.tanh(dist / 260);
+				if (dist > 1) {
+					mx = (relX / dist) * norm;
+					my = (relY / dist) * norm;
+				} else {
+					mx = 0;
+					my = 0;
+				}
+
+				if (grab && e.pointerId === activePointer) {
+					const [x, y] = toCanvasPos(e);
+					const a = x - startX;
+					const b = y - startY;
+					const d = Math.hypot(a, b);
+					const maxPull = 54;
+					const f = (maxPull * Math.tanh(d / maxPull)) / (d || 1);
+					tx = a * f;
+					ty = b * f;
+					moved = Math.max(moved, d);
+				}
+			},
+			{ passive: true }
+		);
+
+		canvas.addEventListener('pointerenter', () => {
+			isHovered = true;
+		});
+
+		canvas.addEventListener('pointerleave', () => {
+			isHovered = false;
+		});
+
+		canvas.addEventListener('pointerdown', (e) => {
+			if (grab || (e.pointerType === 'mouse' && e.button !== 0)) return;
+			const [x, y] = toCanvasPos(e);
+			grab = true;
+			activePointer = e.pointerId;
+			try {
+				canvas.setPointerCapture(e.pointerId);
+			} catch {
+				// ignore if pointer capture unavailable
+			}
+			gx = x - headX;
+			gy = y - headY;
+			startX = x;
+			startY = y;
+			moved = 0;
+			tx = 0;
+			ty = 0;
+		});
+
+		function release(e) {
+			if (!grab || e.pointerId !== activePointer) return;
+			grab = false;
+			activePointer = null;
+			tx = 0;
+			ty = 0;
+			// Quick tap/click cycles expression silently (no text labels needed)
+			if (moved < 8 && e.type === 'pointerup') {
+				expression = (expression + 1) % 5;
+			}
+		}
+
+		canvas.addEventListener('pointerup', release);
+		canvas.addEventListener('pointercancel', release);
+		canvas.addEventListener('lostpointercapture', release);
+
+		window.addEventListener('blur', () => {
+			grab = false;
+			activePointer = null;
+			tx = 0;
+			ty = 0;
+			mx = 0;
+			my = 0;
+		});
+
+		function warp(x, y) {
+			const distSq = (x - gx) ** 2 + (y - gy) ** 2;
+			const k = 0.16 + 0.84 * Math.exp(-distSq / 5200);
+			return [x + dx * k, y + dy * k];
+		}
+
+		function oval(x, y, rx, ry, fill, rot = 0) {
+			c.beginPath();
+			c.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), rot, 0, Math.PI * 2);
+			c.fillStyle = fill;
+			c.fill();
+		}
+
+		function curve(a, b, d, color, width) {
+			c.beginPath();
+			c.moveTo(a[0], a[1]);
+			c.quadraticCurveTo(b[0], b[1], d[0], d[1]);
+			c.strokeStyle = color;
+			c.lineWidth = width;
+			c.lineCap = 'round';
+			c.stroke();
+		}
+
+		function radGrad(x, y, r, stops) {
+			const g = c.createRadialGradient(x, y, 1, x, y, r);
+			stops.forEach(([p, col]) => g.addColorStop(p, col));
+			return g;
+		}
+
+		// Elastic superellipse (rounded-TV head silhouette inspired by the uploaded flame mascot)
+		function traceHeadShape(rx, ry) {
+			c.beginPath();
+			const steps = 120;
+			const exp = 0.56; // soft rounded square / TV-head curve
+			for (let i = 0; i <= steps; i++) {
+				const a = (i / steps) * Math.PI * 2;
+				const ca = Math.cos(a);
+				const sa = Math.sin(a);
+				const x = Math.sign(ca) * Math.pow(Math.abs(ca), exp) * rx;
+				const y = Math.sign(sa) * Math.pow(Math.abs(sa), exp) * ry;
+				const p = warp(x, y);
+				if (i === 0) c.moveTo(p[0], p[1]);
+				else c.lineTo(p[0], p[1]);
+			}
+			c.closePath();
+		}
+
+		// Animated layered fire crown (matching the fiery head crest)
+		function drawFlameCrown(topX, topY, t, mood, tilt) {
+			c.save();
+			c.translate(topX, topY);
+			c.rotate(tilt);
+
+			const excite = mood === 2 ? 1.16 : mood === 1 ? 1.12 : 1 + hoverBoost * 0.08;
+			const sway1 = Math.sin(t * 5.2) * 5.5 + lookX * 7 + dx * 0.14;
+			const sway2 = Math.cos(t * 6.8 + 0.7) * 4;
+			const flicker = 1 + Math.sin(t * 8.4) * 0.045;
+
+			// Soft warm glow behind flame
+			oval(sway1 * 0.25, -34 * excite, 54, 46, radGrad(0, -34 * excite, 54, [
+				[0, 'rgba(255, 136, 0, 0.36)'],
+				[0.55, 'rgba(255, 72, 0, 0.14)'],
+				[1, 'rgba(255, 72, 0, 0)']
+			]));
+
+			// Outer deep orange-red flame
+			const outerGrad = c.createLinearGradient(0, -76 * excite, 0, 6);
+			outerGrad.addColorStop(0, '#ff3d00');
+			outerGrad.addColorStop(0.55, '#ff7a00');
+			outerGrad.addColorStop(1, '#ffb300');
+
+			c.beginPath();
+			c.moveTo(-40, 2);
+			c.bezierCurveTo(-50, -14, -44, -34, -27 + sway2 * 0.5, -24);
+			c.bezierCurveTo(-30, -48, -14 + sway1 * 0.4, -66 * excite * flicker, 2 + sway1, -78 * excite * flicker);
+			c.bezierCurveTo(22 + sway1 * 0.5, -56 * excite, 24, -40, 26 - sway2 * 0.4, -26);
+			c.bezierCurveTo(44, -36, 52, -16, 40, 2);
+			c.closePath();
+			c.fillStyle = outerGrad;
+			c.fill();
+
+			// Middle bright amber-gold flame
+			const midGrad = c.createLinearGradient(0, -56 * excite, 0, 4);
+			midGrad.addColorStop(0, '#ffae00');
+			midGrad.addColorStop(0.55, '#ffd43b');
+			midGrad.addColorStop(1, '#fff3b0');
+
+			c.beginPath();
+			c.moveTo(-28, 2);
+			c.bezierCurveTo(-33, -12, -26, -26, -16 + sway2 * 0.3, -20);
+			c.bezierCurveTo(-18, -38, -6 + sway1 * 0.4, -50 * excite * flicker, 1 + sway1 * 0.72, -58 * excite * flicker);
+			c.bezierCurveTo(14 + sway1 * 0.3, -42 * excite, 18, -28, 20 - sway2 * 0.3, -19);
+			c.bezierCurveTo(30, -24, 34, -10, 28, 2);
+			c.closePath();
+			c.fillStyle = midGrad;
+			c.fill();
+
+			// Inner hot white-yellow core
+			c.beginPath();
+			c.moveTo(-14, 3);
+			c.bezierCurveTo(-16, -12, -6 + sway1 * 0.25, -26 * excite, 0 + sway1 * 0.35, -31 * excite * flicker);
+			c.bezierCurveTo(8 + sway1 * 0.25, -24 * excite, 16, -12, 14, 3);
+			c.closePath();
+			c.fillStyle = '#fff9d6';
+			c.fill();
+
+			// Tiny rising ember sparks
+			for (let i = 0; i < 3; i++) {
+				const phase = (t * 1.15 + i * 0.37) % 1;
+				const ex = (i - 1) * 22 + Math.sin(t * 4 + i * 2) * 8 + sway1 * 0.4;
+				const ey = -44 - phase * 42;
+				const ea = Math.sin(phase * Math.PI) * 0.75;
+				oval(ex, ey, 2.2 * (1 - phase * 0.5), 2.2 * (1 - phase * 0.5), `rgba(255, 224, 102, ${ea})`);
+			}
+
+			c.restore();
+		}
+
+		function drawBodyAndLimbs(t, bodyShiftX, bodyShiftY) {
+			c.save();
+			c.translate(bodyShiftX, bodyShiftY);
+
+			// Little feet
+			for (const s of [-1, 1]) {
+				oval(s * 18, 92, 14, 9, radGrad(s * 18 - 3, 88, 16, [
+					[0, '#ffe8d1'],
+					[0.7, '#f7bfa0'],
+					[1, '#d97b59']
+				]), s * 0.08);
+			}
+
+			// Cute stubby waving arms
+			for (const s of [-1, 1]) {
+				c.save();
+				c.translate(s * 34, 62);
+				const wave = s * (0.28 + Math.sin(t * 3 + s) * 0.1 + hoverBoost * 0.16) + dx * 0.004;
+				c.rotate(wave);
+				oval(0, 12, 11, 18, radGrad(-3, 6, 20, [
+					[0, '#fff3e4'],
+					[0.65, '#ffd7bc'],
+					[1, '#e6946e']
+				]));
+				c.restore();
+			}
+
+			// Torso rounded pill
+			c.beginPath();
+			c.roundRect(-34, 48, 68, 46, [14, 14, 22, 22]);
+			const torsoGrad = c.createLinearGradient(-20, 48, 22, 94);
+			torsoGrad.addColorStop(0, '#fff4e6');
+			torsoGrad.addColorStop(0.58, '#ffd9be');
+			torsoGrad.addColorStop(1, '#eb9f78');
+			c.fillStyle = torsoGrad;
+			c.fill();
+			c.lineWidth = 1.6;
+			c.strokeStyle = 'rgba(255, 140, 48, 0.35)';
+			c.stroke();
+
+			// Glowing chest core emblem (inspired by the uploaded character's orange reactor)
+			const corePulse = 0.85 + Math.sin(t * 4.2) * 0.15;
+			oval(0, 71, 14, 14, '#1b1118');
+			oval(0, 71, 11, 11, radGrad(0, 71, 12, [
+				[0, `rgba(255, 226, 92, ${corePulse})`],
+				[0.55, '#ff7b00'],
+				[1, '#9a1d0b']
+			]));
+			// Vertical grate bars over chest core
+			c.strokeStyle = 'rgba(28, 12, 16, 0.65)';
+			c.lineWidth = 1.8;
+			for (const gxBar of [-4, 0, 4]) {
+				c.beginPath();
+				c.moveTo(gxBar, 62);
+				c.lineTo(gxBar, 80);
+				c.stroke();
+			}
+
+			c.restore();
+		}
+
+		let last = performance.now();
+
+		function frame(now) {
+			const t = now / 1000;
+			const dt = clamp((now - last) / 16.67, 0.2, 2);
+			last = now;
+
+			// Smooth eye tracking & hover animation
+			lookX += (mx - lookX) * (0.16 * dt);
+			lookY += (my - lookY) * (0.16 * dt);
+			hoverBoost += ((isHovered ? 1 : 0) - hoverBoost) * (0.12 * dt);
+
+			// Elastic spring physics when grabbed/released
+			for (let j = 0; j < 3; j++) {
+				const h = dt / 3;
+				vx += (tx - dx) * (grab ? 0.36 : 0.2) * h;
+				vy += (ty - dy) * (grab ? 0.36 : 0.2) * h;
+				vx *= Math.pow(grab ? 0.48 : 0.78, h);
+				vy *= Math.pow(grab ? 0.48 : 0.78, h);
+				dx += vx * h;
+				dy += vy * h;
+			}
+
+			c.clearRect(0, 0, W, H);
+
+			const bob = prefersReduced ? 0 : Math.sin(t * 2.4) * 3.2;
+			headX = 120 + lookX * 7;
+			headY = 148 + lookY * 5 + bob;
+
+			// Soft ground shadow
+			c.save();
+			c.translate(120, 250);
+			c.scale(1, 0.22);
+			oval(0, 0, 62, 62, radGrad(0, 0, 62, [
+				[0, 'rgba(6, 5, 16, 0.55)'],
+				[1, 'rgba(6, 5, 16, 0)']
+			]));
+			c.restore();
+
+			c.save();
+			c.translate(headX, headY);
+
+			const force = Math.hypot(dx, dy);
+			const mood = grab ? (force > 34 ? 1 : force > 14 ? 2 : 3) : expression;
+			const blink = prefersReduced ? 0 : Math.pow(Math.max(0, Math.cos(t * 1.55)), 160);
+
+			// Draw torso behind head
+			drawBodyAndLimbs(t, dx * 0.25, dy * 0.22);
+
+			// Draw animated flame crown anchored to top of elastic head
+			const topAnchor = warp(0, -54);
+			drawFlameCrown(topAnchor[0], topAnchor[1], t, mood, lookX * 0.1 + dx * 0.004);
+
+			// Outer fiery bezel frame (rounded-square TV silhouette)
+			traceHeadShape(74, 60);
+			c.shadowColor = 'rgba(255, 94, 0, 0.28)';
+			c.shadowBlur = 18;
+			c.shadowOffsetY = 8;
+			const frameGrad = c.createLinearGradient(-74, -60, 74, 60);
+			frameGrad.addColorStop(0, '#ff4500');
+			frameGrad.addColorStop(0.45, '#ff8800');
+			frameGrad.addColorStop(0.85, '#ffb703');
+			frameGrad.addColorStop(1, '#d62828');
+			c.fillStyle = frameGrad;
+			c.fill();
+			c.shadowBlur = 0;
+			c.shadowOffsetY = 0;
+
+			// Inner warm peach face screen clipped inside frame
+			traceHeadShape(64, 50);
+			c.save();
+			const skinGrad = radGrad(-20 + dx * 0.2, -22 + dy * 0.2, 95, [
+				[0, '#fff8eb'],
+				[0.42, '#ffe6cc'],
+				[0.82, '#ffd0b0'],
+				[1, '#f4a987']
+			]);
+			c.fillStyle = skinGrad;
+			c.fill();
+			c.clip();
+
+			// Glossy screen highlight
+			const sheen = warp(-34, -32);
+			oval(sheen[0], sheen[1], 18, 6, 'rgba(255, 255, 255, 0.55)', -0.45);
+			const sheen2 = warp(-50, -20);
+			oval(sheen2[0], sheen2[1], 4.5, 2.8, 'rgba(255, 255, 255, 0.55)', -0.45);
+
+			// Rosy cheeks
+			for (const s of [-1, 1]) {
+				const [cx, cy] = warp(s * 39 + lookX * 4.5, 16 + lookY * 3);
+				c.save();
+				c.translate(cx, cy);
+				c.scale(1, 0.65);
+				oval(0, 0, 17, 17, radGrad(0, 0, 17, [
+					[0, 'rgba(250, 96, 122, 0.62)'],
+					[0.6, 'rgba(255, 126, 138, 0.34)'],
+					[1, 'rgba(255, 114, 128, 0)']
+				]));
+				c.restore();
+			}
+
+			// Expressive eyes that actively follow the mouse cursor
+			for (const s of [-1, 1]) {
+				const [exPos, eyPos] = warp(s * 24 + lookX * 6.5, -2 + lookY * 5);
+				const close = mood === 4 ? 1 : blink;
+				const er = mood === 1 ? 15.5 : 13.5;
+
+				c.save();
+				c.translate(exPos, eyPos);
+				c.rotate(s * (mood === 2 ? -0.16 : mood === 3 ? 0.12 : 0) + dx * 0.002);
+
+				if (close > 0.88) {
+					curve([-11, 2], [0, -10], [11, 2], '#2d1820', 3.8);
+				} else {
+					c.save();
+					c.scale(1, Math.max(0.08, 1 - close));
+
+					// Sclera (bright white eye base so pupil movement is unmistakably visible)
+					oval(0, 1, er + 1, er * 1.15 + 1, 'rgba(165, 82, 72, 0.25)');
+					oval(0, 0, er, er * 1.15, radGrad(-3, -5, er * 1.6, [
+						[0, '#ffffff'],
+						[0.72, '#fffaf2'],
+						[1, '#e6cfc9']
+					]));
+
+					// Pupil + iris clipped inside eye, shifting strongly toward cursor
+					c.save();
+					c.beginPath();
+					c.ellipse(0, 0, er, er * 1.15, 0, 0, Math.PI * 2);
+					c.clip();
+
+					const px = lookX * 6.8;
+					const py = lookY * 6.6;
+					const ir = mood === 1 ? 7.2 : mood === 3 ? 10.6 : 9.4;
+
+					oval(px, py, ir, ir * 1.12, '#24131c');
+					oval(px, py + 1, ir - 1.2, ir * 1.1 - 1.5, radGrad(px, py + 6, ir * 1.4, [
+						[0, '#a85a32'],
+						[0.52, '#4a2626'],
+						[1, '#1a111f']
+					]));
+					oval(px, py - 1, ir * 0.62, ir * 0.74, '#140c18');
+					// Crisp twin catchlights
+					oval(px - 2.8, py - 4.2, 2.9, 2.9, '#ffffff');
+					oval(px + 3.4, py + 2.8, 1.4, 1.4, '#fff0dc');
+					if (mood === 3) oval(0, 12, 11, 3.5, 'rgba(147, 217, 255, 0.65)');
+
+					c.restore();
+					c.restore();
+				}
+
+				// Subtle eyebrows for angry / surprised / cute expressions
+				if (mood !== 0) {
+					const by = mood === 1 ? -23 : mood === 2 ? -17 : -20;
+					const tilt = mood === 2 ? -5.5 : mood === 3 ? 4.5 : 0;
+					curve([-8.5, by - tilt * s], [0, by - (mood === 2 ? 1 : 4.5)], [8.5, by + tilt * s], '#592c28', 3.1);
+				}
+
+				c.restore();
+			}
+
+			// Expressive mouth
+			const [mxPos, myPos] = warp(lookX * 6, 20 + lookY * 3.8);
+			c.save();
+			c.translate(mxPos, myPos);
+			c.rotate(dx * 0.004);
+			if (mood === 0) {
+				curve([-12, -1], [0, 10], [12, -1], '#4f2326', 3.2);
+			} else if (mood === 1 || mood === 4) {
+				const rw = mood === 1 ? 8.5 : 16;
+				const rh = mood === 1 ? 11 : 12;
+				oval(0, 3, rw, rh, '#592033');
+				c.save();
+				c.beginPath();
+				c.ellipse(0, 3, rw, rh, 0, 0, Math.PI * 2);
+				c.clip();
+				oval(0.5, 11.5, rw * 0.85, 6, '#ff7d8d');
+				if (mood === 4) oval(0, -6.5, 17, 5.5, '#fff7eb');
+				c.restore();
+			} else if (mood === 2) {
+				curve([-9.5, 4.5], [0, -2.5], [9.5, 4.5], '#59202a', 3.2);
+			} else {
+				curve([-9, 5], [0, -4.5], [9, 5], '#632c32', 2.8);
+			}
+			c.restore();
+
+			c.restore(); // end face clip
+
+			// Subtle warm inner bevel highlight
+			traceHeadShape(64, 50);
+			c.lineWidth = 1.6;
+			c.strokeStyle = 'rgba(255, 240, 210, 0.52)';
+			c.stroke();
+
+			c.restore(); // end head transform
+
+			window.requestAnimationFrame(frame);
+		}
+
+		window.requestAnimationFrame(frame);
 	}
 })();
